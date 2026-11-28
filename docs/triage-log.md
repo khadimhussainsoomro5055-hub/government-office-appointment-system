@@ -10,8 +10,8 @@ This log ranks the five reported defects by user impact, security risk, operatio
 | 1 | [#12 — Citizens can view another citizen's appointment details](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/issues/12) | Critical | P1 | Fix now |
 | 2 | [#11 — Concurrent bookings can exceed slot capacity](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/issues/11) | Critical | P1 | Fix now |
 | 3 | [#13 — Booking accepts times outside service hours](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/issues/13) | High | P2 | Fix now |
-| 4 | [#16 — Duplicate active appointments for one citizen and slot](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/issues/16) | Medium | P2 | Defer |
-| 5 | [#17 — Cancelled appointments continue to consume capacity](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/issues/17) | Medium | P3 | Defer |
+| 4 | [#16 — Duplicate active appointments for one citizen and slot](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/issues/14) | Medium | P2 | Defer |
+| 5 | [#17 — Cancelled appointments continue to consume capacity](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/issues/15) | Medium | P3 | Defer |
 
 ## Severity and priority trade-offs
 

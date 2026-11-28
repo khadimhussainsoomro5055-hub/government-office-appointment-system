@@ -144,7 +144,7 @@ ce7f06e fixing error and cofiguring.
 
 ### Commit-message improvements
 
-Two actual commit-message examples from the repository history can be made more informative:
+Two older/non-standard messages visible in the repository's PR history can be expressed more clearly:
 
 | Original | Improved example | Why it is better |
 |---|---|---|

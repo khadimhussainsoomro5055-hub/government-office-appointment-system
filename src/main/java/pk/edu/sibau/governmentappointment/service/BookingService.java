@@ -1,5 +1,7 @@
 package pk.edu.sibau.governmentappointment.service;
-import pk.edu.sibau.governmentappointment.model.*;import pk.edu.sibau.governmentappointment.repository.*;import org.springframework.stereotype.Service;import org.springframework.transaction.annotation.Transactional;import java.time.*;import java.security.SecureRandom;
+import pk.edu.sibau.governmentappointment.model.*;
+import pk.edu.sibau.governmentappointment.repository.*;import org.springframework.stereotype.Service;import org.springframework.transaction.annotation.Transactional;import java.time.*;
+import java.security.SecureRandom;
 @Service public class BookingService {
 private final SlotRepository slots;private final AppointmentRepository appointments;private final HistoryRepository history;private final SecureRandom random=new SecureRandom();
 public BookingService(SlotRepository slots,AppointmentRepository appointments,HistoryRepository history){this.slots=slots;this.appointments=appointments;this.history=history;}
@@ -7,6 +9,15 @@ public BookingService(SlotRepository slots,AppointmentRepository appointments,Hi
 @Transactional public void cancel(Long id,User citizen){Appointment a=appointments.findById(id).orElseThrow(()->new IllegalArgumentException("Appointment not found"));if(!a.getCitizen().getId().equals(citizen.getId()))throw new org.springframework.security.access.AccessDeniedException("Access denied");if(a.getStatus()!=AppointmentStatus.BOOKED||!a.getAppointmentDate().isAfter(LocalDate.now()))throw new IllegalArgumentException("This appointment cannot be cancelled");change(a,AppointmentStatus.CANCELLED,citizen);}
 @Transactional public Appointment changeStatus(Long id,AppointmentStatus next,User actor){Appointment a=appointments.findById(id).orElseThrow(()->new IllegalArgumentException("Appointment not found"));boolean valid=(a.getStatus()==AppointmentStatus.BOOKED&&next==AppointmentStatus.ARRIVED)||(a.getStatus()==AppointmentStatus.ARRIVED&&next==AppointmentStatus.IN_SERVICE)||(a.getStatus()==AppointmentStatus.IN_SERVICE&&(next==AppointmentStatus.COMPLETED||next==AppointmentStatus.CANCELLED));if(!valid)throw new IllegalArgumentException("Invalid appointment status transition");change(a,next,actor);return a;}
 private void change(Appointment a,AppointmentStatus next,User actor){AppointmentStatus old=a.getStatus();a.setStatus(next);a.setLastStatusChangeAt(LocalDateTime.now());appointments.save(a);record(a,old,next,actor);}
-private void record(Appointment a,AppointmentStatus old,AppointmentStatus next,User actor){AppointmentStatusHistory h=new AppointmentStatusHistory();h.setAppointment(a);h.setOldStatus(old);h.setNewStatus(next);h.setActor(actor);history.save(h);}
+
+private void record(Appointment a, AppointmentStatus old, AppointmentStatus next, User actor) {
+    AppointmentStatusHistory h = new AppointmentStatusHistory();
+    h.setAppointment(a);
+    h.setOldStatus(old);
+    h.setNewStatus(next);
+    h.setActor(actor);
+    history.save(h);
+}
+
 private String reference(){String chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";StringBuilder s=new StringBuilder("APT-").append(Year.now().getValue());for(int i=0;i<8;i++)s.append(chars.charAt(random.nextInt(chars.length())));return s.toString();}
 }

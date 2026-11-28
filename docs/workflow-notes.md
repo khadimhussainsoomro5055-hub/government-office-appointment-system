@@ -72,10 +72,10 @@ Use a small, isolated change in the appointment system rather than adding a Grad
 
 Suggested exercise: strengthen appointment-status transition validation.
 
-1. Start from current `main` and create `feature/appointment-status-validation`.
+1. Start from current `main` and create `feature/appointment-status-transition-validation`.
 2. Inspect the existing appointment status service and current status values before changing code.
 3. Make separate atomic commits for (a) the transition rule, (b) validation/error handling, and (c) focused tests or documentation.
-4. Add tests for a valid transition, an invalid transition, and an appointment that does not exist. Follow the repository's actual test conventions.
+4. Add tests for a valid transition, an invalid transition, an appointment that does not exist, and attempts to change an appointment after it reaches a terminal state such as `Completed` or `Cancelled` (where the implemented business rules treat that state as terminal). Follow the repository's actual test conventions.
 5. Open a PR against `main`, complete the PR template, describe the affected requirement and tests, and request a teammate review where possible.
 6. Address review feedback in a follow-up commit. Merge with squash only after checks and review are complete.
 
@@ -116,10 +116,11 @@ Use a disposable branch only. Do not rewrite shared branch history or force-push
 git checkout main
 git pull origin main
 git checkout -b feature/interactive-rebase-practice
-# Make four small, practice-only commits.
+# Keep this practice branch local and unpublished while creating four small commits.
 git rebase -i main
 # Mark the later commits as squash/fixup, save, and provide one clean message.
 git log --oneline main..HEAD
+# Push/open a PR only after the history is clean.
 ```
 
 Expected final message example: `docs(workflow): add SQE branching practice notes`.

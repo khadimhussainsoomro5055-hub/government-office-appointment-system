@@ -1,0 +1,2 @@
+package pk.edu.sibau.governmentappointment.dto;import jakarta.validation.constraints.*;
+public record StaffRequest(@NotBlank @Size(max=120) String fullName,@NotBlank @Email String email,@NotBlank @Size(max=30) String phone,@NotBlank @Size(min=8,max=72) String password) {}

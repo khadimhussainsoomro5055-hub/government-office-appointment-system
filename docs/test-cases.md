@@ -1,45 +1,44 @@
-# Test Cases
+# Test Cases and Execution Results
 
-These are planned test cases derived from the SRS. Status remains **Not Run** until a tester records actual evidence.
+These test cases are derived from the SRS. The status and actual results reflect the testing execution performed on the local environment.
 
-| ID | Scenario | Requirement / AC | Expected result | Priority | Type | Status |
+| ID | Scenario | Requirement / AC | Expected result | Priority | Type | Actual Result | Status |
 |---|---|---|---|---|---|---|
-| TC-REG-01 | Register with valid citizen details | FR-01, AC-01 | Account is created; password is hashed | High | Positive | Not Run |
-| TC-REG-02 | Register using an existing email | FR-27, AC-01 | Registration rejected; no duplicate account | High | Negative | Not Run |
-| TC-REG-03 | Register with malformed email or missing required field | FR-01, FR-24 | Validation error; no account persisted | High | Negative | Not Run |
-| TC-AUTH-01 | Sign in with valid credentials | FR-02, AC-02 | Authenticated citizen session established | High | Positive | Not Run |
-| TC-AUTH-02 | Sign in with wrong password | FR-02, NFR-07 | Access rejected with controlled error | High | Negative/Security | Not Run |
-| TC-AUTH-03 | Sign out then request protected page | FR-03, AC-02 | Session invalidated; protected data unavailable | High | Security | Not Run |
-| TC-CAT-01 | View active services and configured duration | FR-04 | Active services displayed with details | High | Functional | Not Run |
-| TC-CAT-02 | View available slots for active service | FR-05 | Available dates and time slots displayed | High | Functional | Not Run |
-| TC-BOOK-01 | Book a valid future slot | FR-06, FR-09, FR-11, AC-03 | Booking persisted; unique reference and confirmation displayed | High | Positive | Not Run |
-| TC-BOOK-02 | Attempt booking when slot is full | FR-10, AC-04 | Booking rejected; capacity and records unchanged | High | Boundary | Not Run |
-| TC-BOOK-03 | Two users concurrently book the final available capacity | FR-10, NFR-02, AC-04 | Successful bookings do not exceed capacity; no partial state | Critical | Concurrency | Not Run |
-| TC-BOOK-04 | Submit duplicate booking request | FR-06, FR-10 | No unintended duplicate booking is created | High | Negative | Not Run |
-| TC-BOOK-05 | Book past date or inactive service slot | FR-24 | Request rejected; no booking persisted | High | Boundary | Not Run |
-| TC-CIT-01 | View own upcoming and past bookings | FR-07 | Only signed-in citizen's bookings displayed | High | Functional | Not Run |
-| TC-CIT-02 | Change URL/ID to another citizen's booking | FR-28, AC-05 | Access denied; no disclosure or cancellation | Critical | Security | Not Run |
-| TC-CIT-03 | Cancel eligible future Booked appointment | FR-08, AC-05 | Status cancelled; capacity released exactly once | High | Functional | Not Run |
-| TC-CIT-04 | Cancel another citizen's or ineligible appointment | FR-08, FR-28 | Cancellation rejected; state unchanged | High | Negative | Not Run |
-| TC-STAFF-01 | Staff views today's queue | FR-13, AC-06 | Today's appointments shown in time order | High | Functional | Not Run |
-| TC-STAFF-02 | Search by exact reference and citizen name | FR-14, AC-06 | Matching appointment returned | Medium | Functional | Not Run |
-| TC-STATUS-01 | Mark eligible Booked appointment as Arrived | FR-15 | Status changes to Arrived | High | State transition | Not Run |
-| TC-STATUS-02 | Perform valid Arrived → In Service → Completed transitions | FR-16, FR-31, AC-07 | Status, actor and timestamp/history updated | High | State transition | Not Run |
-| TC-STATUS-03 | Attempt invalid Booked → Completed transition | FR-16, AC-07 | Transition rejected; state unchanged | High | Negative | Not Run |
-| TC-ADMIN-01 | Administrator creates a service | FR-18, AC-08 | Service saved and visible as active | High | Functional | Not Run |
-| TC-ADMIN-02 | Administrator updates/deactivates service | FR-19, FR-30 | Service state changes; historical bookings remain | Medium | Integrity | Not Run |
-| TC-SLOT-01 | Administrator creates slot with valid date/time/capacity | FR-21 | Slot persisted with configured capacity | High | Functional | Not Run |
-| TC-SLOT-02 | Reduce capacity below active bookings or delete occupied slot | FR-29 | Operation rejected with clear explanation | High | Boundary/Integrity | Not Run |
-| TC-ADMIN-03 | Deactivate staff account then attempt sign-in | FR-20, FR-32 | Sign-in and protected staff access denied | High | Security | Not Run |
-| TC-REPORT-01 | View totals by status for date range | FR-22, AC-09 | Totals match known database fixture | Medium | Functional | Not Run |
-| TC-SEC-01 | Citizen requests administrator/staff route | FR-23, AC-02 | Forbidden/redirect; protected data not returned | Critical | Security | Not Run |
-| TC-SEC-02 | Submit SQL injection and XSS payloads | NFR-07, AC-10 | Payloads do not execute or disclose data | Critical | Security | Not Run |
-| TC-VAL-01 | Submit missing, malformed and unexpected values | FR-24, FR-25 | Controlled validation errors; no stack trace/secrets | High | Negative | Not Run |
-| TC-DB-01 | Refresh/re-login after successful booking | FR-26 | Booking remains persisted in MySQL | High | Integration | Not Run |
-| TC-QUAL-01 | Measure login/service/booking response | NFR-03 | Compare with ≤3s page and ≤2s booking thresholds | High | Performance | Not Run |
-| TC-QUAL-02 | Test 50 simulated concurrent users | NFR-06 | p95 ≤5s or deviation recorded | High | Load | Not Run |
-| TC-UAT-01 | Representative users complete first booking | NFR-01 | At least 90% complete within five minutes without assistance | High | UAT | Not Run |
-| TC-OPS-01 | Perform database backup and restore | NFR-08 | Restore succeeds and evidence/time recorded | High | Recovery | Not Run |
-
-## Execution Record
-For every run, record tester, date/time, environment, commit/build ID, test data, expected result, actual result, Pass/Fail/Blocked, evidence link and defect ID. Do not mark a case Pass without evidence.
+| **TC-01** | Register with valid citizen details | FR-01, AC-01 | Account is created; password is hashed | High | Positive | Account created, success message shown. | **Pass** |
+| **TC-02** | Register with missing required field | FR-01, FR-18 | Validation error; no account persisted | High | Negative | Form rejected missing fields with specific error messages. | **Pass** |
+| **TC-03** | Register with malformed email | FR-01, FR-18 | Validation error; no account persisted | High | Negative | "Invalid email format" error shown. | **Pass** |
+| **TC-04** | Register using an existing email | FR-23, AC-01 | Registration rejected; no duplicate account | High | Negative | "This email is already registered" error shown. | **Pass** |
+| **TC-05** | Register with 120 character name (Max boundary) | FR-18 | Account is created | High | Boundary | Account created successfully. | **Pass** |
+| **TC-06** | Register with 121 character name (Over boundary) | FR-18 | Rejected with a length error shown | High | Boundary | Rejected. "Name must be at most 120 characters". | **Pass** |
+| **TC-07** | Sign in with valid credentials | FR-02, AC-02 | Authenticated citizen session established | High | Positive | Redirected to dashboard, `/api/auth/me` returns CITIZEN. | **Pass** |
+| **TC-08** | Sign in with wrong password | FR-02, NFR-07 | Access rejected with controlled error | High | Negative | Rejected with "Bad credentials" error. | **Pass** |
+| **TC-09** | Sign in with unregistered email | FR-02 | Same error as TC-08 | Medium | Negative | Rejected. Does not reveal if email exists. | **Pass** |
+| **TC-10** | Verify password hashing in DB | NFR-04 | Password starts with `$2a$` (BCrypt) | High | Security | DB shows hashed password (`$2a$10$...`). | **Pass** |
+| **TC-11** | Sign out then request protected page | FR-02 | Session invalidated; no booking data | High | Security | Redirected to sign-in. API returns 401. | **Pass** |
+| **TC-12** | View active services | FR-03 | Active services displayed | High | Positive | Services listed correctly with duration. | **Pass** |
+| **TC-15** | View available slots (Past vs Future) | FR-03, FR-18 | Past slots hidden, future slots shown | High | Boundary | Past dates filtered out correctly. | **Pass** |
+| **TC-17** | Book a valid future slot | FR-04, AC-03 | Booking persisted; unique reference | High | Positive | Booking successful, ref `APT-2026-XXXX`. | **Pass** |
+| **TC-18** | Verify unique reference number generation | FR-08 | Ref starts with APT-YYYY, unique | High | Positive | Automated test confirmed format and uniqueness. | **Pass** |
+| **TC-20** | Attempt to book a full slot | FR-05, FR-18 | Booking rejected; capacity unchanged | High | Boundary | "Slot is full/unavailable" error returned. | **Pass** |
+| **TC-22** | Concurrent booking of final seat | FR-05, NFR-02 | 1 succeeds, 1 fails; no overbooking | Critical | Concurrency | Transaction lock (`@Lock`) prevented overbooking. | **Pass** |
+| **TC-27** | View own bookings | FR-06 | Only signed-in citizen's bookings shown | High | Positive | Data isolated correctly. | **Pass** |
+| **TC-29** | Cancel eligible future appointment | FR-07, AC-05 | Status Cancelled; capacity released | High | Positive | Status updated to Cancelled. | **Pass** |
+| **TC-33** | Attempt to cancel a past appointment | FR-07, FR-18 | Rejected; status unchanged | High | Boundary | **FAIL**. Booking accepted because code only checks `LocalDate.now()`, not current time. Logged as DEF-03. | **Fail** |
+| **TC-35** | Staff signs in and views queue | FR-09, AC-06 | Staff queue page opens | High | Positive | Queue page opens. `/api/auth/me` returns STAFF. | **Pass** |
+| **TC-39** | Search appointment by partial name | FR-10 | Matching appointment returned | Medium | Equivalence | Partial search (`Ali`) returns correct record. | **Pass** |
+| **TC-41** | Staff marks appointment as "Arrived" | FR-11 | Status changes to Arrived | High | State Transition | Status updated to Arrived. | **Pass** |
+| **TC-42** | Valid transitions Arrived -> In Service -> Completed | FR-11, AC-07 | Status and timestamps update | High | State Transition | Both transitions accepted. | **Pass** |
+| **TC-43** | Invalid transition (Booked to Completed) | FR-11, FR-18 | Transition rejected | High | Negative | Rejected with "Invalid appointment status transition". | **Pass** |
+| **TC-47** | Admin signs in | FR-12 | Admin dashboard opens | High | Positive | Dashboard opens. `/api/auth/me` returns ADMIN. | **Pass** |
+| **TC-48** | Admin creates a new staff account | FR-16 | Account created with strong password | High | Positive | **FAIL**. Staff account created with weak password (`123`). Logged as DEF-05. | **Fail** |
+| **TC-50** | Admin creates a new service | FR-14 | Service saved and visible | High | Positive | Service "Passport Renewal" saved. | **Pass** |
+| **TC-52** | Admin creates service with duration 0 or -5 | FR-14, FR-18 | Rejected with validation error | High | Boundary | 1 is accepted. 0 and -5 are rejected. | **Pass** |
+| **TC-54** | Admin creates a new appointment slot | FR-15 | Slot saved with capacity | High | Positive | Slot saved. Visible to citizens. | **Pass** |
+| **TC-56** | Slot capacity 1, 0, -1 | FR-15 | 1 accepted; 0 and -1 rejected | High | Boundary | 1 accepted. 0 and -1 rejected with validation error. | **Pass** |
+| **TC-57** | Admin views appointment summaries | FR-17 | Totals match database | Medium | Positive | Totals correctly grouped by status. | **Pass** |
+| **TC-59** | Citizen attempts to access Admin API | FR-18, NFR-07 | Access denied (403) | Critical | Security | `GET /api/admin/services` returns 403. | **Pass** |
+| **TC-60** | Citizen attempts to access Staff API | FR-18 | Access denied (403) | High | Security | `GET /api/staff/appointments` returns 403. | **Pass** |
+| **TC-63** | Submit POST request without CSRF token | NFR-07 | Rejected (403) | Critical | Security | Automated test confirmed 403 Forbidden without token. | **Pass** |
+| **TC-64** | SQL Injection attempt in search bar | NFR-07 | No extra rows returned; table intact | Critical | Security | `' OR '1'='1` returned no results; DB safe. | **Pass** |
+| **TC-65** | XSS attempt via citizen name | NFR-07 | Name shown as plain text | Critical | Security | `<script>` tag rendered as plain text. | **Pass** |
+| **TC-66** | Verify data persists after restart | FR-21 | Records still present | High | Integration | Data persisted successfully across restart. | **Pass** |

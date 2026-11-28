@@ -65,12 +65,12 @@
    </section>
    <section id="adminSlots" class="panel admin-panel d-none">
     <div class="section-heading"><div><div class="eyebrow">AVAILABILITY</div><h2>Appointment slots</h2></div></div>
-    <form id="slotForm" class="admin-form"><label>Service<select name="serviceId" id="slotService" required></select></label><label>Date<input name="appointmentDate" type="date" required></label><label>Start time<input name="startTime" type="time" required></label><label>End time<input name="endTime" type="time" required></label><label>Capacity<input name="capacity" type="number" min="1" max="500" value="10" required></label><button class="btn-primary" type="submit">Create slot</button></form>
+    <form id="slotForm" class="admin-form"><input type="hidden" name="id"><label>Service<select name="serviceId" id="slotService" required></select></label><label>Date<input name="appointmentDate" type="date" required></label><label>Start time<input name="startTime" type="time" required></label><label>End time<input name="endTime" type="time" required></label><label>Capacity<input name="capacity" type="number" min="1" max="500" value="10" required></label><button class="btn-primary" type="submit">Create slot</button></form>
     <div class="table-responsive"><table class="table app-table"><thead><tr><th>Service</th><th>Date</th><th>Time</th><th>Capacity</th><th>Booked</th><th>Actions</th></tr></thead><tbody id="adminSlotRows"></tbody></table></div>
    </section>
    <section id="adminStaff" class="panel admin-panel d-none">
     <div class="section-heading"><div><div class="eyebrow">TEAM ACCESS</div><h2>Staff accounts</h2></div></div>
-    <form id="staffForm" class="admin-form"><label>Full name<input name="fullName" required></label><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone" required></label><label>Temporary password<input name="password" type="password" minlength="8" required></label><button class="btn-primary" type="submit">Create staff account</button></form>
+    <form id="staffForm" class="admin-form"><input type="hidden" name="id"><label>Full name<input name="fullName" required></label><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone" required></label><label>Temporary password<input name="password" type="password" minlength="8" required></label><button class="btn-primary" type="submit">Create staff account</button></form>
     <div class="table-responsive"><table class="table app-table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Account</th><th>Action</th></tr></thead><tbody id="adminStaffRows"></tbody></table></div>
    </section>
    <section id="adminSummary" class="panel admin-panel d-none">

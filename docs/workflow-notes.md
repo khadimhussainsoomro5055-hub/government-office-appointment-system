@@ -180,6 +180,6 @@ Still to verify in GitHub settings:
 - Protect `main`: require a pull request and at least one approval.
 - Configure required status checks when the relevant CI checks are available; the handout says the list may remain empty until repository setup4.
 - Disable merge commits and retain squash merging.
-- Create a GitHub Project board named **SQE Lab Board** with **Backlog**, **In Progress**, **In Review**, and **Done** columns.
+- Create a GitHub Project board named **Government Appointment Project Board** with **Backlog**, **In Progress**, **In Review**, and **Done** columns.
 
 Capture screenshots of the actual settings and board for submission. A repository file or this note is not proof that a GitHub setting has been enabled.

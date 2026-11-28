@@ -1,5 +1,15 @@
 package pk.edu.sibau.governmentappointment.config;
-import pk.edu.sibau.governmentappointment.repository.UserRepository;import org.springframework.context.annotation.*;import org.springframework.security.authentication.dao.DaoAuthenticationProvider;import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;import org.springframework.security.config.annotation.web.builders.HttpSecurity;import org.springframework.security.core.userdetails.*;import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;import org.springframework.security.crypto.password.PasswordEncoder;import org.springframework.security.authentication.AuthenticationManager;import org.springframework.security.web.SecurityFilterChain;import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import pk.edu.sibau.governmentappointment.repository.UserRepository;
+import org.springframework.context.annotation.*;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.*;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 @Configuration
 public class SecurityConfig {
 @Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder();}
@@ -8,7 +18,7 @@ public class SecurityConfig {
 @Bean AuthenticationManager authenticationManager(AuthenticationConfiguration c)throws Exception{return c.getAuthenticationManager();}
 @Bean SecurityFilterChain filterChain(HttpSecurity http,DaoAuthenticationProvider provider)throws Exception{
 http.authenticationProvider(provider).csrf(csrf->csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()))
-.authorizeHttpRequests(auth->auth.requestMatchers("/","/index.html","/assets/**","/api/auth/register","/api/auth/login","/api/services","/api/services/*/slots","/error").permitAll().requestMatchers("/api/admin/**").hasRole("ADMIN").requestMatchers("/api/staff/**").hasAnyRole("STAFF","ADMIN").requestMatchers("/api/citizen/**").hasRole("CITIZEN").anyRequest().authenticated())
+.authorizeHttpRequests(auth->auth.requestMatchers("/","/index.html","/assets/**","/api/auth/csrf","/api/auth/register","/api/auth/login","/api/services","/api/services/*/slots","/error").permitAll().requestMatchers("/api/admin/**").hasRole("ADMIN").requestMatchers("/api/staff/**").hasAnyRole("STAFF","ADMIN").requestMatchers("/api/citizen/**").hasRole("CITIZEN").anyRequest().authenticated())
 .formLogin(form->form.disable()).httpBasic(basic->basic.disable()).logout(logout->logout.logoutUrl("/api/auth/logout").logoutSuccessHandler((req,res,auth)->res.setStatus(204)));
 return http.build();}
 }

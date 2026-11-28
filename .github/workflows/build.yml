@@ -1,0 +1,32 @@
+name: Java CI
+
+on:
+  push:
+    branches: [main, "sqe/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Build and test (when Maven project is present)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        if: hashFiles('pom.xml') != ''
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build and run tests
+        if: hashFiles('pom.xml') != ''
+        run: mvn --batch-mode --no-transfer-progress verify
+
+      - name: Explain skipped build
+        if: hashFiles('pom.xml') == ''
+        run: echo "No pom.xml is present yet. Java build/test is skipped until the Spring Boot Maven project is added."

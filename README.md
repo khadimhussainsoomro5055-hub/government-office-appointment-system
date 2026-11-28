@@ -1,36 +1,46 @@
 # Government Office Appointment & Queue Management System
 
-Software Quality Engineering project at Sukkur IBA University.
+A web application for citizen appointment booking and government-office queue handling.
 
-A web-based application for a sample government office. Citizens register, view services and appointment slots, book appointments, receive a unique reference number, view bookings and cancel eligible future appointments. Office staff manage the daily appointment queue. Administrators manage services, slots, staff accounts and appointment summaries.
+## Technology
+- Java 17
+- Spring Boot 3
+- Spring Security with session authentication and role-based authorization
+- Spring Data JPA
+- MySQL 8
+- HTML, CSS, Bootstrap and JavaScript
 
-## Roles
-- **Citizen:** registration, sign-in, service/slot discovery, booking, reference, booking history and eligible cancellation.
-- **Office Staff:** daily queue, appointment search, arrival marking and status updates.
-- **Administrator:** service, slot and staff-account management; appointment summaries.
+## Run locally
+1. Install Java 17+, Maven and MySQL 8.
+2. Create the database using `database/schema.sql`, or allow the configured MySQL connection to create it.
+3. Configure the environment variables:
+   - `DB_URL` (default: jdbc:mysql://localhost:3306/government_appointment)
+   - `DB_USERNAME` (default: root)
+   - `DB_PASSWORD`
+   - `APP_INITIAL_ADMIN_EMAIL`
+   - `APP_INITIAL_ADMIN_PASSWORD`
+4. Set `APP_INITIAL_ADMIN_EMAIL` and `APP_INITIAL_ADMIN_PASSWORD` to provision the first administrator on startup. Use a strong unique password and keep both values outside source control.
+5. Run `mvn spring-boot:run`.
+6. Open `http://localhost:8080`.
 
-## Technology Baseline
-The SRS specifies Java 17+, Spring Boot, HTML/CSS/Bootstrap/JavaScript and MySQL 8.x. Confirm exact versions and commands against the implementation build files.
+The browser interface is served from Spring Boot's static resources.
 
-## Scope Limitations
-Live government/national identity integration, official document issuance/verification, payments, messaging notifications unless separately approved, multiple branches, citizen rescheduling, automated waitlists and walk-in ticket generation are outside the initial SRS scope.
+## Roles and capabilities
+- Citizen: create account, sign in, browse active services and future slots, book, view personal bookings and cancel eligible future Booked appointments.
+- Staff: sign in, view today's queue, search by reference/name and progress eligible appointments through Arrived, In Service and Completed.
+- Administrator: manage services, appointment slots and staff accounts; view appointment totals over a date range.
 
-## SQE Documentation
-- [Requirements baseline](docs/requirements.md)
-- [Test plan](docs/test-plan.md)
-- [Test cases](docs/test-cases.md)
-- [Requirements traceability matrix](docs/rtm.md)
-- [Equivalence partitioning](docs/ep-analysis.md)
-- [Boundary value analysis](docs/bva-analysis.md)
-- [Code review checklist](docs/code-review-checklist.md)
-- [Defect triage log](docs/defect-triage-log.md)
-- [TDD log](docs/tdd-log.md)
-- [Unit testing notes](docs/unit-testing-notes.md)
-- [Static analysis findings](docs/sonar-findings.md)
-- [Workflow notes](docs/workflow-notes.md)
+## Main API routes
+- `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
+- `GET /api/services`, `GET /api/services/{id}/slots`
+- `GET /api/citizen/bookings`, `POST /api/citizen/bookings`, `POST /api/citizen/bookings/{id}/cancel`
+- `GET /api/staff/appointments`, `GET /api/staff/search`, `POST /api/staff/appointments/{id}/status`
+- `GET /api/admin/overview`, `/api/admin/services`, `/api/admin/slots`, `/api/admin/staff`, `GET /api/admin/summary`
 
-## GitHub Workflow
-Use issue templates for bugs, features, tasks and documentation. Use the pull request template for changes. See [contribution guidelines](.github/CONTRIBUTING.md) and the [label catalogue](.github/labels.yml). The label catalogue is a reference file; repository labels must be created separately in GitHub settings/API.
+All state-changing browser requests use the CSRF token provided by `GET /api/auth/csrf`. Protected routes enforce roles on the server.
 
-## Setup
-The repository currently has no application source/build descriptor. Add exact Maven wrapper/build and database setup instructions when the Spring Boot application is committed. Never commit real credentials; use environment-specific configuration.
+## Data
+The database stores users, services, appointment slots, appointments and appointment status history. Passwords are stored using BCrypt. Appointment booking locks the selected slot during the capacity check and write transaction. Appointment references use the `APT-YYYY` prefix with a random suffix.
+
+## Project scope
+The initial release does not include live government/national identity integrations, official document issuance or verification, payments, external notifications, multiple offices, citizen rescheduling, automated waitlists or walk-in ticket generation.

@@ -2,7 +2,7 @@
 
 ## 1. Project context
 
-This repository is a Java 17 / Spring Boot 3 application with Spring Security, Spring Data JPA, MySQL 8, and a browser interface built with HTML, CSS, Bootstrap and JavaScript. The examples below use appointment-system terminology and do not introduce the unrelated Python GradeBook from the lab handout.
+This repository is a Java 17 / Spring Boot 3 application with Spring Security, Spring Data JPA, MySQL 8, and a browser interface built with HTML, CSS, Bootstrap and JavaScript. The examples below use appointment-system terminology and do not introduce the unrelated Python GradeBook from the project instructions.
 
 The main user-facing flows are citizen registration and appointment booking, staff queue processing, and administrator management of services, slots and staff accounts.
 
@@ -66,7 +66,7 @@ Examples:
 
 Keep each commit focused. Do not combine unrelated code, test and documentation changes into one commit.
 
-## 4. Adapted Lab 2 feature-branch exercise
+## 4. Feature-branch exercise
 
 Use a small, isolated change in the appointment system rather than adding a GradeBook Student class.
 
@@ -155,7 +155,7 @@ These are suggested rewrites for documentation only. Existing published commit h
 
 ## 8. Pull-request evidence
 
-The repository already has seven merged pull requests (#1–#7) visible in its closed PR list at the time of this audit, satisfying the handout's minimum count of four merged PRs. For a strong Lab 2 submission, include the PRs that demonstrate branch work, meaningful review, and merge history—not only the count.
+The repository already has seven merged pull requests (#1–#7) visible in its closed PR list at the time of this audit, satisfying the handout's minimum count of four merged PRs. For a strong branching and review practice submission, include the PRs that demonstrate branch work, meaningful review, and merge history—not only the count.
 
 - [PR #1 — GitHub templates](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/pull/1)
 - [PR #2 — Testing documentation](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/pull/2)
@@ -165,9 +165,9 @@ The repository already has seven merged pull requests (#1–#7) visible in its c
 - [PR #6 — Frontend UI](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/pull/6)
 - [PR #7 — Configuration fix](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/pull/7)
 
-For this lab's review-comment exercise, add genuine inline comments to a new or suitable PR, respond as the author, push the requested correction, and resolve the threads. Do not fabricate review activity or mark comments resolved without addressing them.
+For the review-comment exercise, add genuine inline comments to a new or suitable PR, respond as the author, push the requested correction, and resolve the threads. Do not fabricate review activity or mark comments resolved without addressing them.
 
-## 9. Lab 1 repository setup evidence
+## 9. Repository setup evidence
 
 Already present in the repository:
 - `README.md`, `LICENSE`, and `.gitignore`
@@ -178,7 +178,7 @@ Already present in the repository:
 
 Still to verify in GitHub settings:
 - Protect `main`: require a pull request and at least one approval.
-- Configure required status checks when the relevant CI checks are available; the handout says the list may remain empty until Lab 14.
+- Configure required status checks when the relevant CI checks are available; the handout says the list may remain empty until repository setup4.
 - Disable merge commits and retain squash merging.
 - Create a GitHub Project board named **SQE Lab Board** with **Backlog**, **In Progress**, **In Review**, and **Done** columns.
 

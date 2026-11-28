@@ -1,45 +1,22 @@
-# Test Cases
+# Test Cases — Government Office Appointment & Queue Management System
 
-These are planned test cases derived from the SRS. Status remains **Not Run** until a tester records actual evidence.
+These twelve cases are adapted to the appointment-system requirements. They are **planned only**; no execution result is claimed. The LibraryHub-specific borrowing-limit and fine-calculation scenarios have no equivalent in the approved SRS, so they are replaced with appointment booking, queue, status and slot-capacity scenarios.
 
-| ID | Scenario | Requirement / AC | Expected result | Priority | Type | Status |
-|---|---|---|---|---|---|---|
-| TC-REG-01 | Register with valid citizen details | FR-01, AC-01 | Account is created; password is hashed | High | Positive | Not Run |
-| TC-REG-02 | Register using an existing email | FR-27, AC-01 | Registration rejected; no duplicate account | High | Negative | Not Run |
-| TC-REG-03 | Register with malformed email or missing required field | FR-01, FR-24 | Validation error; no account persisted | High | Negative | Not Run |
-| TC-AUTH-01 | Sign in with valid credentials | FR-02, AC-02 | Authenticated citizen session established | High | Positive | Not Run |
-| TC-AUTH-02 | Sign in with wrong password | FR-02, NFR-07 | Access rejected with controlled error | High | Negative/Security | Not Run |
-| TC-AUTH-03 | Sign out then request protected page | FR-03, AC-02 | Session invalidated; protected data unavailable | High | Security | Not Run |
-| TC-CAT-01 | View active services and configured duration | FR-04 | Active services displayed with details | High | Functional | Not Run |
-| TC-CAT-02 | View available slots for active service | FR-05 | Available dates and time slots displayed | High | Functional | Not Run |
-| TC-BOOK-01 | Book a valid future slot | FR-06, FR-09, FR-11, AC-03 | Booking persisted; unique reference and confirmation displayed | High | Positive | Not Run |
-| TC-BOOK-02 | Attempt booking when slot is full | FR-10, AC-04 | Booking rejected; capacity and records unchanged | High | Boundary | Not Run |
-| TC-BOOK-03 | Two users concurrently book the final available capacity | FR-10, NFR-02, AC-04 | Successful bookings do not exceed capacity; no partial state | Critical | Concurrency | Not Run |
-| TC-BOOK-04 | Submit duplicate booking request | FR-06, FR-10 | No unintended duplicate booking is created | High | Negative | Not Run |
-| TC-BOOK-05 | Book past date or inactive service slot | FR-24 | Request rejected; no booking persisted | High | Boundary | Not Run |
-| TC-CIT-01 | View own upcoming and past bookings | FR-07 | Only signed-in citizen's bookings displayed | High | Functional | Not Run |
-| TC-CIT-02 | Change URL/ID to another citizen's booking | FR-28, AC-05 | Access denied; no disclosure or cancellation | Critical | Security | Not Run |
-| TC-CIT-03 | Cancel eligible future Booked appointment | FR-08, AC-05 | Status cancelled; capacity released exactly once | High | Functional | Not Run |
-| TC-CIT-04 | Cancel another citizen's or ineligible appointment | FR-08, FR-28 | Cancellation rejected; state unchanged | High | Negative | Not Run |
-| TC-STAFF-01 | Staff views today's queue | FR-13, AC-06 | Today's appointments shown in time order | High | Functional | Not Run |
-| TC-STAFF-02 | Search by exact reference and citizen name | FR-14, AC-06 | Matching appointment returned | Medium | Functional | Not Run |
-| TC-STATUS-01 | Mark eligible Booked appointment as Arrived | FR-15 | Status changes to Arrived | High | State transition | Not Run |
-| TC-STATUS-02 | Perform valid Arrived → In Service → Completed transitions | FR-16, FR-31, AC-07 | Status, actor and timestamp/history updated | High | State transition | Not Run |
-| TC-STATUS-03 | Attempt invalid Booked → Completed transition | FR-16, AC-07 | Transition rejected; state unchanged | High | Negative | Not Run |
-| TC-ADMIN-01 | Administrator creates a service | FR-18, AC-08 | Service saved and visible as active | High | Functional | Not Run |
-| TC-ADMIN-02 | Administrator updates/deactivates service | FR-19, FR-30 | Service state changes; historical bookings remain | Medium | Integrity | Not Run |
-| TC-SLOT-01 | Administrator creates slot with valid date/time/capacity | FR-21 | Slot persisted with configured capacity | High | Functional | Not Run |
-| TC-SLOT-02 | Reduce capacity below active bookings or delete occupied slot | FR-29 | Operation rejected with clear explanation | High | Boundary/Integrity | Not Run |
-| TC-ADMIN-03 | Deactivate staff account then attempt sign-in | FR-20, FR-32 | Sign-in and protected staff access denied | High | Security | Not Run |
-| TC-REPORT-01 | View totals by status for date range | FR-22, AC-09 | Totals match known database fixture | Medium | Functional | Not Run |
-| TC-SEC-01 | Citizen requests administrator/staff route | FR-23, AC-02 | Forbidden/redirect; protected data not returned | Critical | Security | Not Run |
-| TC-SEC-02 | Submit SQL injection and XSS payloads | NFR-07, AC-10 | Payloads do not execute or disclose data | Critical | Security | Not Run |
-| TC-VAL-01 | Submit missing, malformed and unexpected values | FR-24, FR-25 | Controlled validation errors; no stack trace/secrets | High | Negative | Not Run |
-| TC-DB-01 | Refresh/re-login after successful booking | FR-26 | Booking remains persisted in MySQL | High | Integration | Not Run |
-| TC-QUAL-01 | Measure login/service/booking response | NFR-03 | Compare with ≤3s page and ≤2s booking thresholds | High | Performance | Not Run |
-| TC-QUAL-02 | Test 50 simulated concurrent users | NFR-06 | p95 ≤5s or deviation recorded | High | Load | Not Run |
-| TC-UAT-01 | Representative users complete first booking | NFR-01 | At least 90% complete within five minutes without assistance | High | UAT | Not Run |
-| TC-OPS-01 | Perform database backup and restore | NFR-08 | Restore succeeds and evidence/time recorded | High | Recovery | Not Run |
+| ID | Title | Requirement | Preconditions | Steps | Expected Result | Priority | Type | Execution Result | Defect Issue |
+|---|---|---|---|---|---|---|---|---|---|
+| TC-APT-01 | Book a valid available appointment slot | FR-06, FR-09, FR-11 | Citizen account exists and is signed in; active service has a future slot with free capacity | 1) Open the service catalogue. 2) Select the active service and available slot. 3) Submit the booking once. 4) Open the booking confirmation/history. | Booking is saved once; a unique reference is generated and displayed with the service and appointment date/time; the appointment begins in Booked status. | High | Positive / Functional | Not Run | — |
+| TC-APT-02 | Reject a booking request with invalid or missing input | FR-24 | Citizen is signed in; a valid service and slot are available for comparison | 1) Submit a booking request with a required field missing or an invalid slot identifier/date value. 2) Review the response and persisted records. | Request is rejected with a controlled validation error; no appointment is created and slot capacity is unchanged. | High | Negative / Validation | Not Run | — |
+| TC-APT-03 | Reject a booking for a past or unavailable slot | FR-24, FR-05 | Citizen is signed in; prepare a past slot or a slot that is no longer available/inactive | 1) Attempt to submit a booking for the prepared invalid slot. 2) Inspect the response and appointment records. | Booking is rejected; no reference/appointment is created and no capacity is consumed. | High | Negative / Boundary | Not Run | — |
+| TC-APT-04 | Book when slot capacity is available | FR-10 | Citizen is signed in; a future active slot has exactly one remaining place | 1) Record the slot capacity and current active booking count. 2) Submit a valid booking. 3) Recheck the slot and appointment record. | Booking succeeds; active bookings do not exceed capacity; the booking and capacity change are consistent. | Critical | Positive / Boundary | Not Run | — |
+| TC-APT-05 | Reject booking when slot is full | FR-10 | Citizen is signed in; selected slot has reached its configured capacity | 1) Record the full slot state. 2) Attempt to book that slot. 3) Recheck the appointment list and capacity. | Request is rejected; no additional appointment is created and capacity remains unchanged. | Critical | Negative / Boundary | Not Run | — |
+| TC-APT-06 | Cancel an eligible appointment owned by the citizen | FR-08 | Citizen A is signed in and owns a future appointment in Booked status | 1) Open the citizen's booking history. 2) Select the eligible future booking. 3) Confirm cancellation. 4) Recheck appointment status and slot availability. | Appointment becomes Cancelled; cancellation is reflected in history and capacity is released exactly once. | High | Positive / Functional | Not Run | — |
+| TC-APT-07 | Reject cancellation of another citizen's or ineligible appointment | FR-08, FR-28 | Citizen A and Citizen B exist; Citizen B owns a booking, or Citizen A has an appointment that is not eligible for cancellation | 1) Sign in as Citizen A. 2) Attempt cancellation using Citizen B's appointment identifier, then attempt cancellation of an ineligible status/date where applicable. 3) Inspect both records. | Unauthorized/ineligible cancellation is rejected; no appointment belonging to another citizen is disclosed or changed; capacity remains consistent. | Critical | Negative / Security | Not Run | — |
+| TC-APT-08 | Show only the signed-in citizen's appointments | FR-07, FR-28 | Two citizens each have at least one appointment | 1) Sign in as Citizen A. 2) Open the booking history and inspect returned records. 3) Attempt to request Citizen B's booking by changing an identifier or API parameter. | Citizen A sees only their own bookings; the direct request for Citizen B's booking is denied or returns no data; no private details are disclosed. | Critical | Negative / Security | Not Run | — |
+| TC-QUEUE-01 | Display today's appointments in office-local time order | FR-13 | Staff account is active and signed in; test data includes multiple appointments today at different times and at least one appointment on another date | 1) Open the staff daily queue. 2) Compare displayed rows with the prepared appointment dates/times. 3) Check the order. | Only today's appointments for the office-local date are shown, ordered by appointment time. | High | Functional | Not Run | — |
+| TC-QUEUE-02 | Progress an appointment through valid status transitions | FR-16 | Staff is signed in; an eligible Booked appointment is available in the queue | 1) Mark the appointment Arrived. 2) Move it to In Service. 3) Move it to Completed. 4) Review current status and status history. | Each permitted transition succeeds in order; current status, change timestamps and actor/history are recorded. | High | Positive / State Transition | Not Run | — |
+| TC-QUEUE-03 | Reject an invalid appointment status transition | FR-16 | Staff is signed in; an appointment is in Booked status | 1) Attempt to move the appointment directly from Booked to Completed, bypassing required intermediate states. 2) Recheck status and history. | Invalid transition is rejected with a controlled response; appointment remains Booked and no false history entry is added. | High | Negative / State Transition | Not Run | — |
+| TC-SLOT-01 | Prevent slot capacity from being reduced below active bookings | FR-21, FR-29 | Administrator is signed in; a slot has active bookings and a known capacity | 1) Open slot management. 2) Attempt to reduce capacity below the number of active bookings. 3) Attempt to delete the occupied slot. 4) Recheck slot and appointment records. | Invalid capacity reduction and deletion are rejected; existing appointments and slot capacity remain unchanged. | High | Negative / Boundary / Integrity | Not Run | — |
 
-## Execution Record
-For every run, record tester, date/time, environment, commit/build ID, test data, expected result, actual result, Pass/Fail/Blocked, evidence link and defect ID. Do not mark a case Pass without evidence.
+## Manual Execution Record
+
+For each case, replace **Not Run** only after executing it. Record the actual result and evidence in the execution notes or add columns to the relevant row. Use **Pass**, **Fail** or **Blocked**; include tester, date/time, environment, commit/build SHA, test data, actual result, evidence link and related GitHub Issue number. Create a defect Issue for each reproducible failure and enter its number in the Defect Issue column. Do not invent execution outcomes.

@@ -3,6 +3,8 @@ import pk.edu.sibau.governmentappointment.model.*;import org.springframework.dat
 public interface AppointmentRepository extends JpaRepository<Appointment,Long>{
 long countBySlotIdAndStatusNot(Long slotId,AppointmentStatus status);
 boolean existsBySlotIdAndCitizenIdAndStatusNot(Long slotId,Long citizenId,AppointmentStatus status);
+long countByCitizenIdAndStatusIn(Long citizenId,Collection<AppointmentStatus> statuses);
+long countByCitizenIdAndStatus(Long citizenId,AppointmentStatus status);
 Optional<Appointment> findByIdAndCitizenId(Long id, Long citizenId);
 Page<Appointment> findByCitizenIdOrderByAppointmentDateDescAppointmentTimeDesc(Long citizenId,Pageable pageable);
 List<Appointment> findByAppointmentDateOrderByAppointmentTimeAsc(LocalDate date);

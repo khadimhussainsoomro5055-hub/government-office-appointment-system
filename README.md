@@ -14,7 +14,7 @@ A web application for citizen appointment booking and government-office queue ha
 1. Install Java 17+, Maven and MySQL 8.
 2. Create the database using `database/schema.sql`, or allow the configured MySQL connection to create it.
 3. Configure the environment variables:
-   - `DB_URL` (default: jdbc:mysql://localhost:3306/government_appointment)
+   - `DB_URL` (default: jdbc:mysql://localhost:3307/government_appointment)
    - `DB_USERNAME` (default: root)
    - `DB_PASSWORD` (required; no password is stored in the repository)
    - `OFFICE_TIME_ZONE` (default: `Asia/Karachi`)
@@ -55,6 +55,7 @@ The database stores users, services, appointment slots, appointments and appoint
 - [Boundary Value Analysis](docs/bva-analysis.md)
 - [Equivalence Partitioning](docs/ep-analysis.md)
 - [Defect Triage Log](docs/defect-triage-log.md)
+- [Test Evidence Runbook](docs/evidence-runbook.md)
 
 ## Project scope
 The initial release does not include live government/national identity integrations, official document issuance or verification, payments, external notifications, multiple offices, citizen rescheduling, automated waitlists or walk-in ticket generation.

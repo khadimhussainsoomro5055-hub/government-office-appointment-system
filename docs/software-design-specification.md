@@ -16,7 +16,7 @@ The system is a web-based appointment and queue application with three roles: Ci
 - Staff view daily appointments, search bookings, mark arrivals and update statuses.
 - Administrators manage services, slots and staff accounts and view summaries.
 
-Appointment status flow: **Booked → Arrived → In Service → Completed**. Eligible bookings may also become **Cancelled**.
+Appointment status flow implemented in BookingService: **Booked → Arrived → In Service → Completed**; **In Service → Cancelled** is also accepted. Citizen-initiated cancellation is separately restricted to future Booked appointments. Confirm this policy and keep requirements, interface and tests consistent.
 
 ### Out of scope
 Live government database integration, official document issuance and payment processing.
@@ -42,7 +42,7 @@ The system uses a layered client-server architecture. A browser frontend built w
 - **Domain/entity:** persistent business objects.
 
 ### Booking design constraints
-Booking must execute as an atomic operation. The service checks slot availability and capacity within a transaction, prevents overbooking under concurrent requests, creates the appointment and updates the booked count consistently. A unique reference uses the APT-YYYY-XXXXXX format with a random, non-guessable suffix.
+Booking must execute as an atomic operation. The service checks slot availability and capacity within a transaction, prevents overbooking under concurrent requests, creates the appointment and updates the booked count consistently. A unique reference is generated as APT-YYYY followed by eight random characters selected using SecureRandom; the Appointment entity enforces uniqueness in the database. The current format is APT-YYYY plus eight characters, not the older six-character example.
 
 ## 3. Database Design
 
@@ -80,7 +80,7 @@ The relational model contains five main tables: users, services, slots, appointm
 | start_time | TIME | NOT NULL | Start time |
 | end_time | TIME | NOT NULL | End time |
 | capacity | INT | NOT NULL | Maximum bookings |
-| booked_count | INT | NOT NULL | Current active booking count |
+| active | BOOLEAN | NOT NULL | Whether the slot can be booked |
 
 #### appointments
 | Column | Type | Constraint | Description |
@@ -103,6 +103,8 @@ The relational model contains five main tables: users, services, slots, appointm
 | changed_by | INT | FK → users.id | User who changed status |
 | changed_at | DATETIME | NOT NULL | Change timestamp |
 
+The current JPA model uses the AppointmentSlot active flag and calculates occupied capacity from appointment rows whose status is not CANCELLED; there is no booked_count field in AppointmentSlot. Appointment also stores appointmentDate and appointmentTime. User stores the BCrypt hash in its password property, and status history stores the actor using actor_id. Verify physical table/column names against the generated schema or migration before database submission.
+
 ### 3.2 Relationships
 
 | Entity A | Relationship | Entity B | Cardinality |
@@ -123,6 +125,8 @@ The design reference contains these prototype screens:
 4. **Staff dashboard:** today's appointment statistics, search by reference/name, status filter and appointment actions to mark Arrived, move In Service and Complete.
 
 ## 5. Test Cases
+
+The detailed, implementation-aligned test suite is maintained in [docs/test-cases.md](test-cases.md), with requirement mapping in [docs/rtm.md](rtm.md). All cases remain planned until execution evidence is recorded.
 
 | ID | Description | Preconditions | Priority | Expected success criteria |
 |---|---|---|---|---|

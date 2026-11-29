@@ -192,7 +192,7 @@ This section supersedes any earlier recommendation in this review that described
 3. Successful bookings must use future dates. Public slot discovery starts from the next office-local day and BookingService rejects same-day/past appointments.
 4. Staff queue supports office-local date, ascending appointment time, search, status filtering and pagination.
 5. Administrator endpoints include service and staff management, slot create/update/delete, date-range summary and CSV export.
-6. The current AdminController has no dedicated slot-deactivation endpoint. Confirm whether deactivation is required by the product interpretation of slot management; if required, implement it and add an endpoint/UI test.
+6. The current AppointmentSlot entity has an active flag, but AdminController does not expose a dedicated slot-deactivation operation. FR-21 does not explicitly state deactivation; confirm whether administrators should be able to change this flag before treating it as a missing feature.
 7. Status transitions currently allow Booked→Arrived, Arrived→In Service, In Service→Completed and In Service→Cancelled. Confirm the cancellation transition with the instructor/product owner and align SRS/UI/tests.
 8. Appointment status history records actor and timestamp. A separate audit record for service, slot and staff-account administration was not evidenced in the inspected AdminController; verify and implement if NFR-14 requires it.
 9. Inactive staff are filtered when authentication is built. Whether an already-authenticated staff session is immediately invalidated after deactivation remains unverified.

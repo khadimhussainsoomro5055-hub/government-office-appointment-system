@@ -73,7 +73,7 @@ The system components under test include the browser interface, authentication a
 - **State-transition testing:** verify valid and invalid appointment status transitions.
 - **Role-based testing:** exercise protected functions as anonymous, Citizen, Staff and Administrator.
 - **Ownership testing:** verify citizens can access only their own appointments.
-- **Concurrency testing:** submit simultaneous requests for the final available appointment place.
+- **Concurrency testing:** submit simultaneous requests for the final available appointment place using a real MySQL 8 database; the automated integration test is `BookingConcurrencyMySqlIntegrationTest` and uses Testcontainers. If Docker is unavailable, Testcontainers skips this test and the report must record it as not executed in that environment.
 - **Persistence testing:** verify database records remain consistent after restart and transaction failure.
 - **Security testing:** verify CSRF, SQL injection, XSS, password handling and secret configuration.
 - **Compatibility and accessibility testing:** verify supported browsers, operating systems, keyboard access and responsive layouts.
@@ -177,3 +177,10 @@ Severity levels:
 ## 15. Execution status
 
 The test cases in this deliverable are planned test cases. Their execution status must be updated from actual test runs, with the corresponding evidence and defect references.
+
+
+## 16. Automated MySQL concurrency integration test
+
+The source test `BookingConcurrencyMySqlIntegrationTest` starts a disposable MySQL 8 container through Testcontainers, creates two Citizen accounts and one slot with capacity one, then releases two independent worker threads to submit bookings simultaneously through the Spring-managed transactional `BookingService`. The test asserts that exactly one request succeeds and that the persisted active-booking count is one.
+
+The test is automatically discovered by Maven Surefire. It requires a working Docker runtime. The annotation `@Testcontainers(disabledWithoutDocker = true)` allows the suite to run in environments without Docker by skipping this integration test; a skipped test is not a Pass and must be disclosed in the test report. GitHub Actions on Ubuntu normally provides Docker, but the actual job log is the evidence of whether the test ran or was skipped.

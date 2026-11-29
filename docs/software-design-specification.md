@@ -1,4 +1,4 @@
-# Software Design Specification (SDS)
+# Deliverable 3 — Software Design Specification (SDS)
 
 ## Government Office Appointment & Queue Management System
 
@@ -6,153 +6,198 @@
 **Course:** Software Quality Engineering  
 **Team:** Khadim Hussain, Liza Lott, Attiqa Sarwar  
 **Instructor:** Dr. Khurshed Ali  
-**Submission date:** November 2026
+**Design baseline:** SRS FR-01–FR-34 and NFR-01–NFR-15  
+**Implementation baseline:** Java 17, Spring Boot 3.3.5, Spring Security, Spring Data JPA and MySQL 8
 
-## 1. Overall System Description
+## 1. System overview
 
-The system is a web-based appointment and queue application with three roles: Citizen, Office Staff and Administrator. Role-based access control separates their permissions.
+The application is a browser-based appointment and queue system for a sample government office. It supports three roles:
 
-- Citizens sign up, view services and slots, book appointments, receive a reference number and cancel eligible bookings.
-- Staff view daily appointments, search bookings, mark arrivals and update statuses.
-- Administrators manage services, slots and staff accounts and view summaries.
+- **Citizen:** registration, authentication, service/slot discovery, booking, reference confirmation, own booking history and eligible future cancellation.
+- **Office Staff:** administrator-provisioned authentication, daily queue, appointment search and status updates.
+- **Administrator:** service, slot and staff-account management, appointment summaries, CSV export and administrative audit-log viewing.
 
-Appointment status flow implemented in BookingService: **Booked → Arrived → In Service → Completed**; **In Service → Cancelled** is also accepted. Citizen-initiated cancellation is separately restricted to future Booked appointments. Confirm this policy and keep requirements, interface and tests consistent.
+Out of scope: live government/national identity integrations, official document issuance or verification, payment processing, external notifications unless separately approved, multiple branches, citizen rescheduling, automated waitlists and walk-in ticket generation.
 
-### Out of scope
-Live government database integration, official document issuance and payment processing.
+## 2. System architecture
 
-## 2. System Architecture
+The application uses a layered client-server architecture. The browser sends HTTP requests to the Spring Boot application. Controllers validate and route requests; service classes enforce business rules and transactions; repositories access MySQL through JPA.
 
-The system uses a layered client-server architecture. A browser frontend built with HTML, CSS, Bootstrap and JavaScript sends HTTP requests to a Spring Boot backend (Java 17+), which stores data in MySQL.
+```mermaid
+flowchart LR
+  U[Citizen / Staff / Administrator] --> B[Browser UI]
+  B -->|HTTP + JSON + session cookie + CSRF| S[Spring Security]
+  S --> C[REST Controllers]
+  C --> V[DTO and Bean Validation]
+  V --> L[Service Layer]
+  L --> R[Spring Data JPA Repositories]
+  R --> DB[(MySQL 8)]
+  L --> H[Appointment Status History]
+  L --> A[Administrator Audit Log]
+  H --> DB
+  A --> DB
+```
 
-| Component/layer | Technology | Responsibility |
+| Layer | Main implementation | Responsibility |
 |---|---|---|
-| Presentation | HTML, CSS, Bootstrap, JavaScript | Role-based dashboards/forms, client-side validation and HTTP requests |
-| Controller/API | Spring Boot | Route requests, enforce authentication/RBAC and return responses |
-| Service/business logic | Spring Boot | Atomic bookings, capacity limits, reference generation and status validation |
-| Data access | Spring Data JPA | Map entities to tables and handle CRUD/transactions |
-| Database | MySQL | Store users, services, slots, bookings and status history |
+| Presentation | HTML, CSS, Bootstrap, JavaScript | Role-based pages, forms, tables and browser interactions |
+| Security/configuration | Spring Security, configuration classes | Session authentication, role authorization, CSRF, password hashing and office timezone |
+| Controller/API | PublicController, AuthController, CitizenController, StaffController, AdminController, OfficeConfigController | HTTP routes, request handling and response mapping |
+| DTO/validation | Request DTOs with Jakarta Validation | Validate externally supplied request data |
+| Service | BookingService and authentication/business services | Booking rules, status transitions, capacity checks and transactional operations |
+| Repository | Spring Data JPA repositories | Database queries, persistence and slot row locking |
+| Domain/model | JPA entities | Persistent representation of users, services, slots, appointments and audit records |
+| Database | MySQL 8 | Durable relational data and constraints |
 
-### Backend organization
-- **Security/configuration:** authentication, authorization and secure configuration.
-- **Controller:** HTTP/API boundary; no database business logic.
-- **DTO/validation:** request/response contracts and input validation.
-- **Service:** business rules and transactional workflows.
-- **Repository:** database access through Spring Data JPA.
-- **Domain/entity:** persistent business objects.
+## 3. Main request flows
 
-### Booking design constraints
-Booking must execute as an atomic operation. The service checks slot availability and capacity within a transaction, prevents overbooking under concurrent requests, creates the appointment and updates the booked count consistently. A unique reference is generated as APT-YYYY followed by eight random characters selected using SecureRandom; the Appointment entity enforces uniqueness in the database. The current format is APT-YYYY plus eight characters, not the older six-character example.
+### 3.1 Citizen booking
 
-## 3. Database Design
+1. Citizen authenticates and requests the active service catalogue.
+2. Citizen selects a service and an available future slot.
+3. Browser sends the booking request with the authenticated session and CSRF token.
+4. CitizenController resolves the authenticated account and calls BookingService.
+5. BookingService opens a transaction and obtains a pessimistic write lock on the selected slot using SlotRepository.findLockedById.
+6. The service checks slot/service activity, office hours, future date, duplicate active booking and active booking count against capacity.
+7. On success, it creates an appointment, generates a reference using SecureRandom and writes the initial status-history record.
+8. The transaction commits and the browser displays the booking confirmation.
 
-The relational model contains five main tables: users, services, slots, appointments and appointment_status_history.
+### 3.2 Staff status update
 
-### 3.1 Table definitions
+1. Staff authenticates using an administrator-provisioned active account.
+2. Staff requests the office-local daily queue and can search by reference or citizen name.
+3. Staff submits a status transition.
+4. BookingService permits only Booked → Arrived, Arrived → In Service, and In Service → Completed/Cancelled.
+5. The appointment status, last-change timestamp and status-history record are saved in a transaction.
 
-#### users
-| Column | Type | Constraint | Description |
+### 3.3 Administrator management
+
+Administrators manage services, slots and staff accounts. Administrative create/update/deactivate/delete actions are recorded in the admin audit log with action, entity type, entity ID, actor email, details and timestamp. The audit record must not contain passwords, password hashes, session tokens or other secrets. The administrator can retrieve paginated audit records through GET /api/admin/audit-logs.
+
+## 4. Data model
+
+The application maps the following entities to relational tables:
+
+- User → users
+- GovernmentService → services
+- AppointmentSlot → appointment_slots
+- Appointment → appointments
+- AppointmentStatusHistory → appointment_status_history
+- AdminAuditLog → admin_audit_logs
+
+```mermaid
+erDiagram
+  USERS ||--o{ APPOINTMENTS : books
+  SERVICES ||--o{ APPOINTMENT_SLOTS : offers
+  APPOINTMENT_SLOTS ||--o{ APPOINTMENTS : reserves
+  APPOINTMENTS ||--o{ APPOINTMENT_STATUS_HISTORY : records
+  USERS ||--o{ APPOINTMENT_STATUS_HISTORY : acts
+  USERS {
+    BIGINT id PK
+    VARCHAR full_name
+    VARCHAR email UK
+    VARCHAR phone
+    VARCHAR password
+    VARCHAR role
+    BOOLEAN active
+    DATETIME created_at
+  }
+  SERVICES {
+    BIGINT id PK
+    VARCHAR name
+    VARCHAR description
+    INT duration_minutes
+    BOOLEAN active
+    DATETIME created_at
+  }
+  APPOINTMENT_SLOTS {
+    BIGINT id PK
+    BIGINT service_id FK
+    DATE appointment_date
+    TIME start_time
+    TIME end_time
+    INT capacity
+    BOOLEAN active
+  }
+  APPOINTMENTS {
+    BIGINT id PK
+    VARCHAR reference_number UK
+    BIGINT citizen_id FK
+    BIGINT slot_id FK
+    DATE appointment_date
+    TIME appointment_time
+    VARCHAR status
+    DATETIME created_at
+    DATETIME last_status_change_at
+  }
+  APPOINTMENT_STATUS_HISTORY {
+    BIGINT id PK
+    BIGINT appointment_id FK
+    VARCHAR old_status
+    VARCHAR new_status
+    BIGINT actor_id FK
+    DATETIME changed_at
+  }
+  ADMIN_AUDIT_LOGS {
+    BIGINT id PK
+    VARCHAR action
+    VARCHAR entity_type
+    BIGINT entity_id
+    VARCHAR actor_email
+    VARCHAR details
+    DATETIME created_at
+  }
+```
+
+### 4.1 Table and field mapping
+
+| Table | Important columns | Constraints / purpose |
+|---|---|---|
+| users | id, full_name, email, phone, password, role, active, created_at | Email is unique; password stores BCrypt hash; role controls access |
+| services | id, name, description, duration_minutes, active, created_at | Active flag controls availability for new bookings |
+| appointment_slots | id, service_id, appointment_date, start_time, end_time, capacity, active | Service foreign key; capacity is a positive limit |
+| appointments | id, reference_number, citizen_id, slot_id, appointment_date, appointment_time, status, created_at, last_status_change_at | Unique reference; citizen and slot foreign keys; date/time are stored on appointment |
+| appointment_status_history | id, appointment_id, old_status, new_status, actor_id, changed_at | Retains status transitions and the acting user |
+| admin_audit_logs | id, action, entity_type, entity_id, actor_email, details, created_at | Records administrator management actions without secrets |
+
+Capacity is calculated from appointment rows whose status is not CANCELLED; there is no separate booked_count column. Appointment date and time are copied onto the appointment when booking is created. Slot schedule changes are rejected once any appointment history exists; capacity-only changes remain possible when capacity is not below active bookings.
+
+### 4.2 Relationships
+
+| Parent | Relationship | Child | Cardinality |
 |---|---|---|---|
-| id | INT | PK, auto-increment | User identifier |
-| full_name | VARCHAR(100) | NOT NULL | User's full name |
-| email | VARCHAR(150) | UNIQUE, NOT NULL | Login email |
-| password_hash | VARCHAR(255) | NOT NULL | BCrypt/adaptive password hash |
-| contact_number | VARCHAR(20) | NOT NULL | Contact number |
-| role | ENUM('CITIZEN','STAFF','ADMIN') | NOT NULL | Access role |
-| is_active | BOOLEAN | NOT NULL | Account state |
-| created_at | DATETIME | NOT NULL | Creation timestamp |
+| User (Citizen) | books | Appointment | 1:N |
+| GovernmentService | offers | AppointmentSlot | 1:N |
+| AppointmentSlot | is reserved by | Appointment | 1:N |
+| Appointment | has | AppointmentStatusHistory | 1:N |
+| User (Staff/Admin) | acts in | AppointmentStatusHistory | 1:N |
 
-#### services
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| id | INT | PK, auto-increment | Service identifier |
-| name | VARCHAR(100) | NOT NULL | Service name |
-| description | VARCHAR(255) | Optional | Service description |
-| duration_minutes | INT | NOT NULL | Expected duration |
-| is_active | BOOLEAN | NOT NULL | Availability state |
+AdminAuditLog stores the actor email as an audit snapshot; it does not use a foreign-key relationship to User.
 
-#### slots
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| id | INT | PK, auto-increment | Slot identifier |
-| service_id | INT | FK → services.id | Associated service |
-| slot_date | DATE | NOT NULL | Appointment date |
-| start_time | TIME | NOT NULL | Start time |
-| end_time | TIME | NOT NULL | End time |
-| capacity | INT | NOT NULL | Maximum bookings |
-| active | BOOLEAN | NOT NULL | Whether the slot can be booked |
+## 5. Security and design constraints
 
-#### appointments
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| id | INT | PK, auto-increment | Appointment identifier |
-| reference_no | VARCHAR(20) | UNIQUE, NOT NULL | Citizen-facing reference |
-| citizen_id | INT | FK → users.id | Citizen who booked |
-| slot_id | INT | FK → slots.id | Reserved slot |
-| status | ENUM('BOOKED','ARRIVED','IN_SERVICE','COMPLETED','CANCELLED') | NOT NULL | Current status |
-| created_at | DATETIME | NOT NULL | Booking creation time |
-| status_changed_at | DATETIME | NOT NULL | Last status change |
+- Passwords are hashed using BCrypt.
+- Server-side Spring Security enforces Citizen, Staff and Administrator roles.
+- Cookie-based session requests use CSRF protection.
+- Citizen booking queries are scoped to the authenticated citizen.
+- Booking uses a transactional pessimistic slot lock and checks capacity before persistence.
+- Server-side validation is required; frontend validation is supplementary.
+- Database access uses JPA repositories and parameterized query mechanisms.
+- Errors are handled centrally without exposing stack traces or secrets.
+- Initial Administrator creation requires APP_INITIAL_ADMIN_EMAIL and APP_INITIAL_ADMIN_PASSWORD when no Administrator exists. The configured password must satisfy the application's strength rule.
+- Office timezone and operating hours are configurable.
+- Database credentials and initial administrator credentials are supplied outside source control.
 
-#### appointment_status_history
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| id | INT | PK, auto-increment | History identifier |
-| appointment_id | INT | FK → appointments.id | Related appointment |
-| old_status | VARCHAR(20) | NOT NULL | Previous status |
-| new_status | VARCHAR(20) | NOT NULL | New status |
-| changed_by | INT | FK → users.id | User who changed status |
-| changed_at | DATETIME | NOT NULL | Change timestamp |
+## 6. User interface design
 
-The current JPA model uses the AppointmentSlot active flag and calculates occupied capacity from appointment rows whose status is not CANCELLED; there is no booked_count field in AppointmentSlot. Appointment also stores appointmentDate and appointmentTime. User stores the BCrypt hash in its password property, and status history stores the actor using actor_id. Verify physical table/column names against the generated schema or migration before database submission.
+The application provides:
+1. Public landing/service catalogue and sign-in/registration forms.
+2. Citizen dashboard with service/slot discovery, booking confirmation, upcoming and past bookings.
+3. Staff dashboard with daily queue, search and status controls.
+4. Administrator dashboard with service, slot, staff, summary/export and audit-log management.
 
-### 3.2 Relationships
+UI screenshots are maintained as execution evidence under docs/evidence when captured. A screenshot is evidence of the displayed build and must include its build/commit and test-case reference in the execution record; screenshots must not be represented as prototype evidence if they were captured from a different build.
 
-| Entity A | Relationship | Entity B | Cardinality |
-|---|---|---|---|
-| Service | has | Slots | 1:N |
-| Slot | is reserved in | Appointments | 1:N |
-| User (Citizen) | books | Appointments | 1:N |
-| Appointment | has | Appointment status history | 1:N |
-| User (Staff/Admin) | changes (actor) | Appointment status history | 1:N |
+## 7. Design verification
 
-## 4. User Interface Prototypes
-
-The design reference contains these prototype screens:
-
-1. **Citizen sign-up:** full name, email, phone, password and confirm-password fields. Citizen accounts are self-created; staff and administrator accounts are provisioned by an administrator.
-2. **Admin dashboard:** summary cards for active services, weekly slots, bookings today and staff accounts; management tabs for services, appointment slots, staff accounts and appointment summaries.
-3. **Citizen dashboard:** welcome panel, upcoming/completed/service statistics, available services, upcoming bookings and past bookings with reference, date, time, status and cancellation action where eligible.
-4. **Staff dashboard:** today's appointment statistics, search by reference/name, status filter and appointment actions to mark Arrived, move In Service and Complete.
-
-## 5. Test Cases
-
-The detailed, implementation-aligned test suite is maintained in [docs/test-cases.md](test-cases.md), with requirement mapping in [docs/rtm.md](rtm.md). All cases remain planned until execution evidence is recorded.
-
-| ID | Description | Preconditions | Priority | Expected success criteria |
-|---|---|---|---|---|
-| TC-01 | Citizen sign-up with valid data | Email not registered | High | Account created, success message shown and record persisted |
-| TC-02 | Sign-up with duplicate email | Email already registered | High | Registration rejected; no duplicate record |
-| TC-03 | Sign-in with wrong password | Citizen account exists | High | Login rejected with generic error; no session created |
-| TC-04 | View services and available slots | Citizen signed in; active services and slots exist | High | Active services and their slot dates/times/capacities are shown |
-| TC-05 | Book an available slot | Slot has remaining capacity | High | Booking created with unique reference; booked count increases; status is Booked |
-| TC-06 | Book a full slot | Slot capacity already reached | High | Booking rejected; booked count remains unchanged |
-| TC-07 | View and cancel upcoming booking | Citizen owns future Booked appointment | Medium | Status becomes Cancelled; capacity released; booking appears in past history |
-| TC-08 | Staff status progression | Staff signed in; today's appointment is Booked | High | Valid Arrived → In Service → Completed transitions succeed and timestamps are recorded; invalid transition is rejected |
-| TC-09 | Admin adds a service | Administrator signed in | High | Service saved and visible in admin and citizen service lists |
-| TC-10 | Citizen accesses admin dashboard directly | Citizen signed in | High | Access denied or redirected; admin data is not exposed |
-| TC-11 | Session invalidated after logout | User signed in and then logs out | High | Protected request redirects/rejects; no protected data returned |
-| TC-12 | Page load and booking response time | Application running under baseline load | High | Average page response <=3 seconds; booking response <=2 seconds |
-| TC-13 | SQL injection and XSS payloads | Sign-in/search forms available | High | Payloads are rejected/encoded; no script execution or database error leakage |
-| TC-14 | New citizen completes first booking without assistance | UAT environment, representative participants and available slot | High | At least 90% complete sign-up and first booking within five minutes without assistance |
-
-## 6. Design and Security Constraints
-- Enforce role-based access on the server, not only by hiding frontend controls.
-- Citizens may access only their own appointments.
-- Hash passwords; do not store plaintext passwords.
-- Use parameterized database access and output encoding.
-- Validate all input on the server.
-- Protect cookie-based state-changing requests with CSRF controls.
-- Keep credentials and environment-specific secrets outside source control.
-- Preserve appointment history when services are deactivated.
-- Do not reduce slot capacity below active bookings or delete slots with active bookings.
-- Record status changes with actor and timestamp.
+Detailed implementation-aligned tests are maintained in docs/test-cases.md and docs/deliverable-5-test-plan-and-test-cases.md. Requirement mapping is in docs/rtm.md. The test documents are the test-design baseline; a test case is verified only after execution with actual result and retained evidence.

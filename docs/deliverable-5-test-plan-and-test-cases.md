@@ -5,7 +5,9 @@
 **Institution:** Sukkur IBA University  
 **Team:** Khadim Hussain, Liza Lott, Attiqa Sarwar  
 **Instructor:** Dr. Khurshed Ali  
-**Requirement baseline:** Software Requirements Specification FR-01–FR-34 and NFR-01–NFR-15
+**Requirement baseline:** Software Requirements Specification FR-01–FR-34 and NFR-01–NFR-15  
+**Canonical test-case register:** 47 cases in [test-cases.md](test-cases.md), mapped by [rtm.md](rtm.md)  
+**Document status:** Test design baseline; actual execution is recorded separately
 
 ## 1. Introduction
 
@@ -365,3 +367,15 @@ Complete the following information for each test execution:
 7. Security, performance, load, accessibility, compatibility, portability, availability, scalability and recovery evidence.
 8. Defect records and retest evidence.
 9. Final test execution report.
+
+## 16. Baseline and execution-status clarification
+
+This Markdown document and `docs/test-cases.md` are the canonical Deliverable 5 test-design baseline for the current SRS identifiers FR-01–FR-34 and NFR-01–NFR-15. They contain 47 detailed test cases and 12 test scenarios. The RTM in `docs/rtm.md` maps all 49 SRS requirements to this case set.
+
+An earlier separately circulated Word test-case version used a different 70-case numbering and must not be mixed with this baseline. Do not transfer its Pass/Fail statuses, participant results or evidence references to these 47 cases unless each case is explicitly reconciled and re-executed against the current case definition.
+
+The current GitHub Actions Maven verification is a separate automated suite: 74 automated tests passed with zero failures, errors or skips in [workflow run 46296434398](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/actions/runs/46296434398). These 74 automated tests are not the same as the 47 planned Deliverable 5 cases. In particular, a mocked unit or MVC test does not count as a real MySQL concurrency, performance, browser, accessibility, backup/restore or UAT execution.
+
+All 47 test cases remain **Not Run** in the test-design register until an execution record contains the actual result, date/time, build/commit, environment and evidence reference. A test must not be marked Pass from expected results, source inspection or a CI total alone.
+
+For UAT-01, use the SRS criterion: at least 90% of the recorded participants must complete registration and their first booking within five minutes without assistance. The execution report must state the participant count, successful participant count, calculation and raw evidence. The participant sample must be agreed and recorded before execution; do not reuse an incomplete or differently numbered earlier UAT table.

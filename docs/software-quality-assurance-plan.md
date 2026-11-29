@@ -274,19 +274,74 @@ A test cycle is complete when:
 
 Meeting the numerical pass-rate threshold alone does not override a Critical security or integrity failure. A release recommendation must be based on all exit criteria.
 
-## 8. Responsibilities
+## 8. Team roles and responsibilities
 
-The team consists of three members. The following are functional responsibilities for the project; the team should confirm the allocation and record any changes in the project board or final report. These role descriptions are not a claim that a particular member completed an activity unless supported by commits, review records or test evidence.
+The project responsibilities are assigned to the three team members as follows. These are the agreed primary roles for the SQE project. Team members may assist one another, but the primary owner remains responsible for maintaining the relevant work and evidence.
 
-| Role | Main responsibilities | Required records |
-|---|---|---|
-| Team coordinator / repository owner | Maintain baseline, coordinate schedule, manage issues/PRs, ensure secret-safe configuration and compile release evidence | Project board, branch/PR history, release checklist |
-| Requirements and documentation owner | Maintain SRS/SDS consistency, review requirements, maintain RTM and documentation versions | Review comments, updated SRS/SDS/RTM |
-| Developer / implementation owner | Implement approved changes, follow coding standards, add unit/integration tests and provide fix details | Commits, PR description, test results |
-| Test lead / tester | Design and execute cases, prepare test data, capture evidence, record actual results and raise defects | Test case register, execution report, evidence |
-| Independent reviewer | Review requirements/design/code or test results not solely authored by the reviewer; verify corrections | Completed checklist, review approval/comments |
+### 8.1 Khadim Hussain — Development
 
-A member may hold more than one role. For each change, the team should identify an author, reviewer and tester where practical. The same person should not be the only person to implement and approve a high-risk security or data-integrity change.
+**Primary responsibility:** Design, implement and maintain the Government Office Appointment & Queue Management System.
+
+Duties:
+- Implement backend functionality using Java, Spring Boot, Spring Security and Spring Data JPA.
+- Develop and maintain frontend pages and client-side interactions using HTML, CSS, Bootstrap and JavaScript.
+- Integrate application services with the MySQL database and maintain data integrity.
+- Implement authentication, role-based access control, validation, appointment booking, queue handling and administrator features.
+- Follow the coding conventions and architecture defined in the SDS and this SQA Plan.
+- Fix defects assigned to development, add or update relevant tests, and provide commit/PR references for fixes.
+- Run the project build and review CI results before changes are merged.
+- Keep credentials and environment-specific configuration outside source control.
+
+**Evidence of work:** implementation commits, pull requests, changed source files, build/CI results, defect-fix references and setup/configuration updates.
+
+### 8.2 Liza Lott — Automated Testing
+
+**Primary responsibility:** Develop, maintain and execute automated tests for the system.
+
+Duties:
+- Design automated unit and integration tests based on the SRS, acceptance criteria and test cases.
+- Use the project's Java testing stack, including JUnit 5, Spring Boot Test and MockMvc where appropriate.
+- Automate positive, negative, boundary-value and equivalence-partitioning checks where suitable.
+- Verify validation rules, service/business logic, API responses, role restrictions and persistence behaviour.
+- Execute the automated suite after relevant changes and before release-candidate assessment.
+- Record test command, environment, build/commit, results and supporting Maven/CI logs.
+- Report failures with reproducible steps and link them to the related requirement and test case.
+- Retest automated checks after defect fixes and identify regression failures.
+
+**Evidence of work:** automated test source files, test-case mappings, Maven Surefire reports, CI workflow results, failure logs and retest records.
+
+### 8.3 Attiqa Sarwar — Static Testing
+
+**Primary responsibility:** Review project artefacts and source code without executing the application.
+
+Duties:
+- Review the SRS for clarity, completeness, consistency, feasibility and testability.
+- Review the SDS, architecture, database design, API descriptions and other design documents for consistency with requirements.
+- Perform source-code inspections to identify readability, naming, duplication, maintainability, security and validation concerns.
+- Use the requirements, design and code review checklists in this plan and record each finding.
+- Check that requirements, implementation descriptions, test cases and RTM links are consistent.
+- Review pull requests and document defects or improvement suggestions without treating static review as runtime test execution.
+- Verify that review findings have been addressed in updated documents or code diffs.
+- Maintain review evidence, including the artefact/version reviewed, finding, severity or importance, author response and closure status.
+
+**Evidence of work:** completed review checklists, documented review comments, static findings/defects, RTM and documentation review records, and follow-up verification.
+
+### 8.4 Shared responsibilities
+
+All three members are responsible for:
+- Reviewing project scope, quality objectives, risks and release criteria.
+- Participating in defect triage and agreeing the priority of important issues.
+- Keeping GitHub Issues, pull requests and project documentation up to date.
+- Ensuring test data is synthetic and that secrets or real citizen information are not committed.
+- Reviewing test outcomes and known limitations before final submission.
+- Preparing for the final demonstration and being able to explain their own contribution.
+
+### 8.5 Responsibility boundaries and collaboration
+
+- **Development (Khadim):** owns implementation and defect fixes; a code change is not considered verified solely because it compiles.
+- **Automated testing (Liza):** owns automated test development and execution; a passing automated suite does not replace manual system or acceptance testing.
+- **Static testing (Attiqa):** owns non-execution reviews of requirements, design and code; static review findings must not be reported as runtime test results.
+- Where practical, the member who performs a change should not be the only person who reviews and verifies that same change. High-risk security and data-integrity changes require another team member's review and supporting test evidence.
 
 ## 9. Quality assurance schedule
 
@@ -361,11 +416,11 @@ The following actions therefore remain important:
 
 ## Approval and review record
 
-| Review role | Name | Decision | Date / evidence |
+| Team member | Assigned primary role | Review / approval status | Date / evidence |
 |---|---|---|---|
-| Team coordinator | Khadim Hussain | Pending team confirmation | To be completed |
-| Team member / reviewer | Liza Lott | Pending team confirmation | To be completed |
-| Team member / reviewer | Attiqa Sarwar | Pending team confirmation | To be completed |
-| Course instructor | Dr. Khurshed Ali | For academic review | To be completed |
+| Khadim Hussain | Development | Pending team sign-off | To be completed |
+| Liza Lott | Automated Testing | Pending team sign-off | To be completed |
+| Attiqa Sarwar | Static Testing | Pending team sign-off | To be completed |
+| Course instructor | Academic review | For instructor review | To be completed |
 
 *This plan should be reviewed by all team members and updated when the SRS baseline, architecture, risks, team allocation or testing approach changes.*

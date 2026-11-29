@@ -62,7 +62,7 @@ public class PublicController {
                             "booked", count,
                             "available", Math.max(0, s.getCapacity() - count));
                 })
-                .filter(s -> ((Integer) s.get("available")) > 0)
+                .filter(s -> ((Number) s.get("available")).longValue() > 0)
                 .toList();
     }
 }

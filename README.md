@@ -17,6 +17,9 @@ A web application for citizen appointment booking and government-office queue ha
    - `DB_URL` (default: jdbc:mysql://localhost:3306/government_appointment)
    - `DB_USERNAME` (default: root)
    - `DB_PASSWORD`
+   - `OFFICE_TIME_ZONE` (default: `Asia/Karachi`)
+   - `OFFICE_OPEN_TIME` (default: `09:00`)
+   - `OFFICE_CLOSE_TIME` (default: `17:00`)
    - `APP_INITIAL_ADMIN_EMAIL`
    - `APP_INITIAL_ADMIN_PASSWORD`
 4. Set `APP_INITIAL_ADMIN_EMAIL` and `APP_INITIAL_ADMIN_PASSWORD` to provision the first administrator on startup. Use a strong unique password and keep both values outside source control.

@@ -99,6 +99,9 @@ class AdminControllerSlotHistoryTest {
 
         assertEquals(6, updated.getCapacity());
         verify(slots).save(slot);
+        verify(auditLogs).save(argThat(log -> log.getAction().equals("UPDATE")
+                && log.getEntityType().equals("SLOT")
+                && log.getActorEmail().equals("admin@test.com")));
     }
 
     @Test

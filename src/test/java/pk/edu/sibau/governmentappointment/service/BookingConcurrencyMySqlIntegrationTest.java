@@ -14,9 +14,7 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.testcontainers.containers.MySQLContainer;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -36,23 +34,17 @@ import static org.junit.jupiter.api.Assertions.*;
         "spring.jpa.show-sql=false"
 })
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Testcontainers(disabledWithoutDocker = true)
+@EnabledIfEnvironmentVariable(named = "MYSQL_TEST_URL", matches = "jdbc:mysql:.*")
 @Import({BookingService.class, OfficeHours.class, BookingConcurrencyMySqlIntegrationTest.TestClockConfiguration.class})
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 class BookingConcurrencyMySqlIntegrationTest {
 
-    @Container
-    static final MySQLContainer<?> MYSQL = new MySQLContainer<>("mysql:8.0")
-            .withDatabaseName("appointment_test")
-            .withUsername("test")
-            .withPassword("test");
-
     @DynamicPropertySource
     static void databaseProperties(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", MYSQL::getJdbcUrl);
-        registry.add("spring.datasource.username", MYSQL::getUsername);
-        registry.add("spring.datasource.password", MYSQL::getPassword);
-        registry.add("spring.datasource.driver-class-name", MYSQL::getDriverClassName);
+        registry.add("spring.datasource.url", () -> System.getenv("MYSQL_TEST_URL"));
+        registry.add("spring.datasource.username", () -> System.getenv("MYSQL_TEST_USERNAME"));
+        registry.add("spring.datasource.password", () -> System.getenv("MYSQL_TEST_PASSWORD"));
+        registry.add("spring.datasource.driver-class-name", () -> "com.mysql.cj.jdbc.Driver");
     }
 
     @Autowired private BookingService bookingService;

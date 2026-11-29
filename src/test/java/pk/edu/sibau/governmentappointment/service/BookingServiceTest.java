@@ -1,5 +1,6 @@
 package pk.edu.sibau.governmentappointment.service;
 
+import pk.edu.sibau.governmentappointment.config.OfficeHours;
 import pk.edu.sibau.governmentappointment.model.*;
 import pk.edu.sibau.governmentappointment.repository.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -32,7 +33,7 @@ class BookingServiceTest {
     @BeforeEach
     void setUp() {
         Clock clock = Clock.fixed(Instant.parse("2026-11-29T12:00:00Z"), ZoneId.of("Asia/Karachi"));
-        bookingService = new BookingService(slots, appointments, history, clock);
+        bookingService = new BookingService(slots, appointments, history, clock, new OfficeHours("09:00", "17:00"));
 
         citizen = new User();
         citizen.setId(42L);

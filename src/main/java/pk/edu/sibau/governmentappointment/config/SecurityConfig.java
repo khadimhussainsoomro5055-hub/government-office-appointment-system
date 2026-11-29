@@ -1,5 +1,8 @@
 package pk.edu.sibau.governmentappointment.config;
 import pk.edu.sibau.governmentappointment.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Value;
+import java.time.Clock;
+import java.time.ZoneId;
 import org.springframework.context.annotation.*;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -13,6 +16,7 @@ import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 @Configuration
 public class SecurityConfig {
+@Bean Clock officeClock(@Value("${app.office.time-zone:Asia/Karachi}") String officeTimeZone){return Clock.system(ZoneId.of(officeTimeZone));}
 @Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder();}
 @Bean UserDetailsService userDetailsService(UserRepository users){return email->users.findByEmailIgnoreCase(email).filter(u->u.isActive()).map(u->User.withUsername(u.getEmail()).password(u.getPassword()).roles(u.getRole().name()).build()).orElseThrow(()->new UsernameNotFoundException("Account not found"));}
 @Bean DaoAuthenticationProvider authenticationProvider(UserDetailsService uds,PasswordEncoder encoder){DaoAuthenticationProvider p=new DaoAuthenticationProvider();p.setUserDetailsService(uds);p.setPasswordEncoder(encoder);return p;}

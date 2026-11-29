@@ -1,86 +1,937 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Government Office Appointment System</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css">
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+
+ <title>Government Office Appointment System</title>
+
+ <link
+         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+         rel="stylesheet"
+ >
+
+ <link rel="stylesheet" href="/assets/app.css">
 </head>
+
 <body>
+
+<!-- Authentication View -->
 <div id="authView" class="auth-shell">
- <div class="auth-brand"><div class="brand-mark">G</div><div><div class="brand-name">Government Office</div><div class="brand-sub">Appointment & Queue Management</div></div></div>
- <div class="auth-card">
-  <div class="auth-tabs"><button class="auth-tab active" data-auth="login">Sign in</button><button class="auth-tab" data-auth="register">Create account</button></div>
-  <div id="loginPanel">
-   <div class="eyebrow">WELCOME BACK</div><h1>Sign in to your account</h1><p class="muted">Access your appointments and office services.</p>
-   <form id="loginForm" class="form-grid">
-    <label>Email address<input name="email" type="email" placeholder="you@example.com" autocomplete="username" required></label>
-    <label>Password<input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></label>
-    <button class="btn-primary w-100" type="submit">Sign in <span>→</span></button>
-   </form>
-   <div class="auth-foot">New to the portal? <button class="text-action" data-switch="register">Create a citizen account</button></div>
-  </div>
-  <div id="registerPanel" class="d-none">
-   <div class="eyebrow">CITIZEN REGISTRATION</div><h1>Create your account</h1><p class="muted">Staff and administrator accounts are created by an administrator.</p>
-   <form id="registerForm" class="form-grid">
-    <label>Full name<input name="fullName" placeholder="Your full name" maxlength="120" required></label>
-    <label>Email address<input name="email" type="email" placeholder="you@example.com" maxlength="190" required></label>
-    <label>Contact number<input name="phone" placeholder="03XX-XXXXXXX" maxlength="30" required></label>
-    <label>Password<input name="password" type="password" placeholder="At least 8 characters" minlength="8" required></label>
-    <label>Confirm password<input name="confirmPassword" type="password" placeholder="Re-enter password" required></label>
-    <button class="btn-primary w-100" type="submit">Create account <span>→</span></button>
-   </form>
-   <div class="auth-foot">Already registered? <button class="text-action" data-switch="login">Sign in</button></div>
+
+ <div class="auth-brand">
+  <div class="brand-mark">G</div>
+
+  <div>
+   <div class="brand-name">Government Office</div>
+   <div class="brand-sub">
+    Appointment & Queue Management
+   </div>
   </div>
  </div>
- <div class="auth-bottom">A simpler way to plan your visit to the government office.</div>
+
+ <div class="auth-card">
+
+  <div class="auth-tabs">
+   <button class="auth-tab active" data-auth="login">
+    Sign in
+   </button>
+
+   <button class="auth-tab" data-auth="register">
+    Create account
+   </button>
+  </div>
+
+  <!-- Login Panel -->
+  <div id="loginPanel">
+
+   <div class="eyebrow">WELCOME BACK</div>
+
+   <h1>Sign in to your account</h1>
+
+   <p class="muted">
+    Access your appointments and office services.
+   </p>
+
+   <form id="loginForm" class="form-grid">
+
+    <label>
+     Email address
+
+     <input
+             name="email"
+             type="email"
+             placeholder="you@example.com"
+             autocomplete="username"
+             required
+     >
+    </label>
+
+    <label>
+     Password
+
+     <input
+             name="password"
+             type="password"
+             placeholder="Enter your password"
+             autocomplete="current-password"
+             required
+     >
+    </label>
+
+    <button class="btn-primary w-100" type="submit">
+     Sign in <span>→</span>
+    </button>
+
+   </form>
+
+   <div class="auth-foot">
+    New to the portal?
+
+    <button class="text-action" data-switch="register">
+     Create a citizen account
+    </button>
+   </div>
+
+  </div>
+
+  <!-- Registration Panel -->
+  <div id="registerPanel" class="d-none">
+
+   <div class="eyebrow">CITIZEN REGISTRATION</div>
+
+   <h1>Create your account</h1>
+
+   <p class="muted">
+    Staff and administrator accounts are created by an administrator.
+   </p>
+
+   <form id="registerForm" class="form-grid">
+
+    <label>
+     Full name
+
+     <input
+             name="fullName"
+             placeholder="Your full name"
+             maxlength="120"
+             required
+     >
+    </label>
+
+    <label>
+     Email address
+
+     <input
+             name="email"
+             type="email"
+             placeholder="you@example.com"
+             maxlength="190"
+             required
+     >
+    </label>
+
+    <label>
+     Contact number
+
+     <input
+             name="phone"
+             placeholder="03XX-XXXXXXX"
+             maxlength="30"
+             required
+     >
+    </label>
+
+    <label>
+     Password
+
+     <input
+             name="password"
+             type="password"
+             placeholder="At least 8 characters"
+             minlength="8"
+             required
+     >
+    </label>
+
+    <label>
+     Confirm password
+
+     <input
+             name="confirmPassword"
+             type="password"
+             placeholder="Re-enter password"
+             required
+     >
+    </label>
+
+    <button class="btn-primary w-100" type="submit">
+     Create account <span>→</span>
+    </button>
+
+   </form>
+
+   <div class="auth-foot">
+    Already registered?
+
+    <button class="text-action" data-switch="login">
+     Sign in
+    </button>
+   </div>
+
+  </div>
+
+ </div>
+
+ <div class="auth-bottom">
+  A simpler way to plan your visit to the government office.
+ </div>
+
 </div>
+
+
+<!-- Main Application View -->
 <div id="appView" class="d-none">
+
+ <!-- Header -->
  <header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark small">G</span><span>Government Office <small>Appointment System</small></span></a>
-  <div class="topbar-right"><div class="user-chip"><span class="user-dot"></span><span id="userIdentity">Signed in</span></div><button id="logoutBtn" class="btn-outline-light">Sign out</button></div>
+
+  <a class="brand" href="#">
+   <span class="brand-mark small">G</span>
+
+   <span>
+                    Government Office
+                    <small>Appointment System</small>
+                </span>
+  </a>
+
+  <div class="topbar-right">
+
+   <div class="user-chip">
+    <span class="user-dot"></span>
+    <span id="userIdentity">Signed in</span>
+   </div>
+
+   <button id="logoutBtn" class="btn-outline-light">
+    Sign out
+   </button>
+
+  </div>
+
  </header>
+
+
+ <!-- Dashboard Content -->
  <main class="container-fluid dashboard-wrap">
-  <div id="notice" class="notice d-none" role="status"></div>
+
+  <div
+          id="notice"
+          class="notice d-none"
+          role="status"
+  ></div>
+
+
+  <!-- Citizen Dashboard -->
   <section id="citizenDashboard" class="d-none">
-   <div class="welcome-panel"><div><div class="eyebrow light">CITIZEN PORTAL</div><h1>Welcome back, <span id="citizenName">Citizen</span></h1><p>Book an appointment, check your upcoming visits, or review your history.</p></div><div class="welcome-icon">✦</div></div>
+
+   <div class="welcome-panel">
+
+    <div>
+     <div class="eyebrow light">
+      CITIZEN PORTAL
+     </div>
+
+     <h1>
+      Welcome back,
+      <span id="citizenName">Citizen</span>
+     </h1>
+
+     <p>
+      Book an appointment, check your upcoming visits,
+      or review your history.
+     </p>
+    </div>
+
+    <div class="welcome-icon">✦</div>
+
+   </div>
+
+
+   <!-- Citizen Statistics -->
    <div class="stats-grid" id="citizenStats"></div>
-   <section class="panel"><div class="section-heading"><div><div class="eyebrow">WHAT WE OFFER</div><h2>Available services</h2></div></div><div id="serviceCards" class="service-grid"></div></section>
-   <section class="panel"><div class="section-heading"><div><div class="eyebrow">YOUR SCHEDULE</div><h2>My appointments</h2></div><button class="btn-secondary" id="refreshCitizen">Refresh</button></div><div class="table-responsive"><table class="table app-table"><thead><tr><th>Reference</th><th>Service</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead><tbody id="citizenBookings"></tbody></table></div><div id="citizenPagination" class="pagination-controls"></div></section>
+
+
+   <!-- Available Services -->
+   <section class="panel">
+
+    <div class="section-heading">
+
+     <div>
+      <div class="eyebrow">WHAT WE OFFER</div>
+      <h2>Available services</h2>
+     </div>
+
+    </div>
+
+    <div id="serviceCards" class="service-grid"></div>
+
+   </section>
+
+
+   <!-- Citizen Appointments -->
+   <section class="panel">
+
+    <div class="section-heading">
+
+     <div>
+      <div class="eyebrow">YOUR SCHEDULE</div>
+      <h2>My appointments</h2>
+     </div>
+
+     <button
+             class="btn-secondary"
+             id="refreshCitizen"
+     >
+      Refresh
+     </button>
+
+    </div>
+
+    <div class="table-responsive">
+
+     <table class="table app-table">
+
+      <thead>
+      <tr>
+       <th>Reference</th>
+       <th>Service</th>
+       <th>Date</th>
+       <th>Time</th>
+       <th>Status</th>
+       <th></th>
+      </tr>
+      </thead>
+
+      <tbody id="citizenBookings"></tbody>
+
+     </table>
+
+    </div>
+
+    <div
+            id="citizenPagination"
+            class="pagination-controls"
+    ></div>
+
+   </section>
+
   </section>
+
+
+  <!-- Staff Dashboard -->
   <section id="staffDashboard" class="d-none">
-   <div class="page-heading"><div><div class="eyebrow">OFFICE OPERATIONS</div><h1>Daily appointment queue</h1><p>Review today's appointments and update the service status.</p></div><button class="btn-secondary" id="refreshStaff">Refresh queue</button></div>
+
+   <div class="page-heading">
+
+    <div>
+     <div class="eyebrow">OFFICE OPERATIONS</div>
+
+     <h1>Daily appointment queue</h1>
+
+     <p>
+      Review today's appointments and update the
+      service status.
+     </p>
+    </div>
+
+    <button
+            class="btn-secondary"
+            id="refreshStaff"
+    >
+     Refresh queue
+    </button>
+
+   </div>
+
+
+   <!-- Staff Statistics -->
    <div class="stats-grid" id="staffStats"></div>
-   <section class="panel"><div class="section-heading"><div><div class="eyebrow">QUEUE MANAGEMENT</div><h2>Search appointments</h2></div></div><form id="staffSearch" class="search-row"><input id="staffQuery" placeholder="Search by reference number or citizen name"><select id="staffStatus"><option value="">All statuses</option><option>BOOKED</option><option>ARRIVED</option><option>IN_SERVICE</option><option>COMPLETED</option><option>CANCELLED</option></select><button class="btn-primary" type="submit">Search</button></form></section>
-   <section class="panel"><div class="section-heading"><div><div class="eyebrow">TODAY</div><h2>Appointments <span class="date-label" id="todayLabel"></span></h2></div></div><div class="table-responsive"><table class="table app-table"><thead><tr><th>Reference</th><th>Citizen</th><th>Service</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="staffQueue"></tbody></table></div><div id="staffPagination" class="pagination-controls"></div></section>
+
+
+   <!-- Appointment Search -->
+   <section class="panel">
+
+    <div class="section-heading">
+
+     <div>
+      <div class="eyebrow">QUEUE MANAGEMENT</div>
+      <h2>Search appointments</h2>
+     </div>
+
+    </div>
+
+    <form id="staffSearch" class="search-row">
+
+     <input
+             id="staffQuery"
+             placeholder="Search by reference number or citizen name"
+     >
+
+     <select id="staffStatus">
+      <option value="">All statuses</option>
+      <option>BOOKED</option>
+      <option>ARRIVED</option>
+      <option>IN_SERVICE</option>
+      <option>COMPLETED</option>
+      <option>CANCELLED</option>
+     </select>
+
+     <button class="btn-primary" type="submit">
+      Search
+     </button>
+
+    </form>
+
+   </section>
+
+
+   <!-- Staff Appointment Queue -->
+   <section class="panel">
+
+    <div class="section-heading">
+
+     <div>
+      <div class="eyebrow">TODAY</div>
+
+      <h2>
+       Appointments
+       <span
+               class="date-label"
+               id="todayLabel"
+       ></span>
+      </h2>
+     </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+     <table class="table app-table">
+
+      <thead>
+      <tr>
+       <th>Reference</th>
+       <th>Citizen</th>
+       <th>Service</th>
+       <th>Time</th>
+       <th>Status</th>
+       <th>Actions</th>
+      </tr>
+      </thead>
+
+      <tbody id="staffQueue"></tbody>
+
+     </table>
+
+    </div>
+
+    <div
+            id="staffPagination"
+            class="pagination-controls"
+    ></div>
+
+   </section>
+
   </section>
+
+
+  <!-- Admin Dashboard -->
   <section id="adminDashboard" class="d-none">
-   <div class="page-heading"><div><div class="eyebrow">SYSTEM MANAGEMENT</div><h1>Administration</h1><p>Manage services, appointment slots, staff accounts and office summaries.</p></div><button class="btn-secondary" id="refreshAdmin">Refresh overview</button></div>
+
+   <div class="page-heading">
+
+    <div>
+     <div class="eyebrow">SYSTEM MANAGEMENT</div>
+
+     <h1>Administration</h1>
+
+     <p>
+      Manage services, appointment slots, staff accounts
+      and office summaries.
+     </p>
+    </div>
+
+    <button
+            class="btn-secondary"
+            id="refreshAdmin"
+    >
+     Refresh overview
+    </button>
+
+   </div>
+
+
+   <!-- Admin Statistics -->
    <div class="stats-grid" id="adminStats"></div>
-   <div class="admin-tabs"><button class="admin-tab active" data-admin="services">Services</button><button class="admin-tab" data-admin="slots">Appointment slots</button><button class="admin-tab" data-admin="staff">Staff accounts</button><button class="admin-tab" data-admin="summary">Appointment summary</button></div>
-   <section id="adminServices" class="panel admin-panel">
-    <div class="section-heading"><div><div class="eyebrow">SERVICE CATALOGUE</div><h2>Manage services</h2></div></div>
-    <form id="serviceForm" class="admin-form"><input type="hidden" name="id"><label>Service name<input name="name" placeholder="e.g. ID Card Renewal" required></label><label class="wide">Description<input name="description" placeholder="Describe the service" required></label><label>Duration (minutes)<input name="durationMinutes" type="number" min="5" max="480" value="20" required></label><button class="btn-primary" type="submit">Save service</button></form>
-    <div class="table-responsive"><table class="table app-table"><thead><tr><th>Service</th><th>Description</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminServiceRows"></tbody></table></div>
+
+
+   <!-- Admin Navigation Tabs -->
+   <div class="admin-tabs">
+
+    <button
+            class="admin-tab active"
+            data-admin="services"
+    >
+     Services
+    </button>
+
+    <button
+            class="admin-tab"
+            data-admin="slots"
+    >
+     Appointment slots
+    </button>
+
+    <button
+            class="admin-tab"
+            data-admin="staff"
+    >
+     Staff accounts
+    </button>
+
+    <button
+            class="admin-tab"
+            data-admin="summary"
+    >
+     Appointment summary
+    </button>
+
+   </div>
+
+
+   <!-- Admin Services -->
+   <section
+           id="adminServices"
+           class="panel admin-panel"
+   >
+
+    <div class="section-heading">
+
+     <div>
+      <div class="eyebrow">SERVICE CATALOGUE</div>
+      <h2>Manage services</h2>
+     </div>
+
+    </div>
+
+    <form id="serviceForm" class="admin-form">
+
+     <input type="hidden" name="id">
+
+     <label>
+      Service name
+
+      <input
+              name="name"
+              placeholder="e.g. ID Card Renewal"
+              required
+      >
+     </label>
+
+     <label class="wide">
+      Description
+
+      <input
+              name="description"
+              placeholder="Describe the service"
+              required
+      >
+     </label>
+
+     <label>
+      Duration (minutes)
+
+      <input
+              name="durationMinutes"
+              type="number"
+              min="5"
+              max="480"
+              value="20"
+              required
+      >
+     </label>
+
+     <button class="btn-primary" type="submit">
+      Save service
+     </button>
+
+    </form>
+
+    <div class="table-responsive">
+
+     <table class="table app-table">
+
+      <thead>
+      <tr>
+       <th>Service</th>
+       <th>Description</th>
+       <th>Duration</th>
+       <th>Status</th>
+       <th>Actions</th>
+      </tr>
+      </thead>
+
+      <tbody id="adminServiceRows"></tbody>
+
+     </table>
+
+    </div>
+
    </section>
-   <section id="adminSlots" class="panel admin-panel d-none">
-    <div class="section-heading"><div><div class="eyebrow">AVAILABILITY</div><h2>Appointment slots</h2></div></div>
-    <form id="slotForm" class="admin-form"><input type="hidden" name="id"><label>Service<select name="serviceId" id="slotService" required></select></label><label>Date<input name="appointmentDate" type="date" required></label><label>Start time<input name="startTime" type="time" required></label><label>End time<input name="endTime" type="time" required></label><label>Capacity<input name="capacity" type="number" min="1" max="500" value="10" required></label><button class="btn-primary" type="submit">Create slot</button></form>
-    <div class="table-responsive"><table class="table app-table"><thead><tr><th>Service</th><th>Date</th><th>Time</th><th>Capacity</th><th>Booked</th><th>Actions</th></tr></thead><tbody id="adminSlotRows"></tbody></table></div>
+
+
+   <!-- Admin Appointment Slots -->
+   <section
+           id="adminSlots"
+           class="panel admin-panel d-none"
+   >
+
+    <div class="section-heading">
+
+     <div>
+      <div class="eyebrow">AVAILABILITY</div>
+      <h2>Appointment slots</h2>
+     </div>
+
+    </div>
+
+    <form id="slotForm" class="admin-form">
+
+     <input type="hidden" name="id">
+
+     <label>
+      Service
+
+      <select
+              name="serviceId"
+              id="slotService"
+              required
+      ></select>
+     </label>
+
+     <label>
+      Date
+
+      <input
+              name="appointmentDate"
+              type="date"
+              required
+      >
+     </label>
+
+     <label>
+      Start time
+
+      <input
+              name="startTime"
+              type="time"
+              required
+      >
+     </label>
+
+     <label>
+      End time
+
+      <input
+              name="endTime"
+              type="time"
+              required
+      >
+     </label>
+
+     <label>
+      Capacity
+
+      <input
+              name="capacity"
+              type="number"
+              min="1"
+              max="500"
+              value="10"
+              required
+      >
+     </label>
+
+     <button class="btn-primary" type="submit">
+      Create slot
+     </button>
+
+    </form>
+
+    <div class="table-responsive">
+
+     <table class="table app-table">
+
+      <thead>
+      <tr>
+       <th>Service</th>
+       <th>Date</th>
+       <th>Time</th>
+       <th>Capacity</th>
+       <th>Booked</th>
+       <th>Actions</th>
+      </tr>
+      </thead>
+
+      <tbody id="adminSlotRows"></tbody>
+
+     </table>
+
+    </div>
+
    </section>
-   <section id="adminStaff" class="panel admin-panel d-none">
-    <div class="section-heading"><div><div class="eyebrow">TEAM ACCESS</div><h2>Staff accounts</h2></div></div>
-    <form id="staffForm" class="admin-form"><input type="hidden" name="id"><label>Full name<input name="fullName" required></label><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone" required></label><label>Temporary password<input name="password" type="password" minlength="8" required></label><button class="btn-primary" type="submit">Create staff account</button></form>
-    <div class="table-responsive"><table class="table app-table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Account</th><th>Action</th></tr></thead><tbody id="adminStaffRows"></tbody></table></div>
+
+
+   <!-- Admin Staff Accounts -->
+   <section
+           id="adminStaff"
+           class="panel admin-panel d-none"
+   >
+
+    <div class="section-heading">
+
+     <div>
+      <div class="eyebrow">TEAM ACCESS</div>
+      <h2>Staff accounts</h2>
+     </div>
+
+    </div>
+
+    <form id="staffForm" class="admin-form">
+
+     <input type="hidden" name="id">
+
+     <label>
+      Full name
+
+      <input
+              name="fullName"
+              required
+      >
+     </label>
+
+     <label>
+      Email
+
+      <input
+              name="email"
+              type="email"
+              required
+      >
+     </label>
+
+     <label>
+      Phone
+
+      <input
+              name="phone"
+              required
+      >
+     </label>
+
+     <label>
+      Temporary password
+
+      <input
+              name="password"
+              type="password"
+              minlength="8"
+              required
+      >
+     </label>
+
+     <button class="btn-primary" type="submit">
+      Create staff account
+     </button>
+
+    </form>
+
+    <div class="table-responsive">
+
+     <table class="table app-table">
+
+      <thead>
+      <tr>
+       <th>Name</th>
+       <th>Email</th>
+       <th>Phone</th>
+       <th>Account</th>
+       <th>Action</th>
+      </tr>
+      </thead>
+
+      <tbody id="adminStaffRows"></tbody>
+
+     </table>
+
+    </div>
+
    </section>
-   <section id="adminSummary" class="panel admin-panel d-none">
-    <div class="section-heading"><div><div class="eyebrow">REPORTING</div><h2>Appointment summary</h2></div></div>
-    <form id="summaryForm" class="search-row"><label>From<input id="summaryFrom" type="date" required></label><label>To<input id="summaryTo" type="date" required></label><button class="btn-primary" type="submit">Generate summary</button><button class="btn-secondary" type="button" id="exportSummary">Export CSV</button></form><div id="summaryResults" class="summary-grid"></div>
+
+
+   <!-- Admin Appointment Summary -->
+   <section
+           id="adminSummary"
+           class="panel admin-panel d-none"
+   >
+
+    <div class="section-heading">
+
+     <div>
+      <div class="eyebrow">REPORTING</div>
+      <h2>Appointment summary</h2>
+     </div>
+
+    </div>
+
+    <form id="summaryForm" class="search-row">
+
+     <label>
+      From
+
+      <input
+              id="summaryFrom"
+              type="date"
+              required
+      >
+     </label>
+
+     <label>
+      To
+
+      <input
+              id="summaryTo"
+              type="date"
+              required
+      >
+     </label>
+
+     <button class="btn-primary" type="submit">
+      Generate summary
+     </button>
+
+     <button
+             class="btn-secondary"
+             type="button"
+             id="exportSummary"
+     >
+      Export CSV
+     </button>
+
+    </form>
+
+    <div
+            id="summaryResults"
+            class="summary-grid"
+    ></div>
+
    </section>
+
   </section>
+
  </main>
+
 </div>
-<div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content app-modal"><div class="modal-header"><div><div class="eyebrow">BOOK AN APPOINTMENT</div><h2 class="modal-title" id="bookingServiceName">Select a time</h2></div><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><p class="muted" id="bookingServiceDescription"></p><div id="slotChoices" class="slot-list"></div></div></div></div></div>
-<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast text-bg-dark border-0"><div class="d-flex"><div class="toast-body" id="toastMessage"></div><button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="/assets/app.js"></script>
-</body></html>
+
+
+<!-- Appointment Booking Modal -->
+<div
+        class="modal fade"
+        id="bookingModal"
+        tabindex="-1"
+        aria-hidden="true"
+>
+
+ <div class="modal-dialog modal-dialog-centered">
+
+  <div class="modal-content app-modal">
+
+   <div class="modal-header">
+
+    <div>
+     <div class="eyebrow">
+      BOOK AN APPOINTMENT
+     </div>
+
+     <h2
+             class="modal-title"
+             id="bookingServiceName"
+     >
+      Select a time
+     </h2>
+    </div>
+
+    <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+    ></button>
+
+   </div>
+
+   <div class="modal-body">
+
+    <p
+            class="muted"
+            id="bookingServiceDescription"
+    ></p>
+
+    <div
+            id="slotChoices"
+            class="slot-list"
+    ></div>
+
+   </div>
+
+  </div>
+
+ </div>
+
+</div>
+
+
+<!-- Toast Notifications -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+ <div
+         id="appToast"
+         class="toast text-bg-dark border-0"
+ >
+
+  <div class="d-flex">
+
+   <div
+           class="toast-body"
+           id="toastMessage"
+   ></div>
+
+   <button
+           class="btn-close btn-close-white me-2 m-auto"
+           data-bs-dismiss="toast"
+   ></button>
+
+  </div>
+
+ </div>
+
+</div>
+
+
+<!-- JavaScript Files -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/app.js"></script>
+
+</body>
+</html>

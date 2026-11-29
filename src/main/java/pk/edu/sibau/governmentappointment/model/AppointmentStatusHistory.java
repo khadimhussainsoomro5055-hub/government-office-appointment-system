@@ -45,19 +45,4 @@ public class AppointmentStatusHistory {
     @Column(nullable = false)
     private LocalDateTime changedAt = LocalDateTime.now();
 
-    public void setAppointment(Appointment a) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    public void setOldStatus(AppointmentStatus old) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    public void setNewStatus(AppointmentStatus next) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    public void setActor(User actor) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
 }

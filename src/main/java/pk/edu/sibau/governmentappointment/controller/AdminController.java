@@ -144,8 +144,8 @@ public class AdminController {
 
     @DeleteMapping("/slots/{id}")
     public Map<String, String> deleteSlot(@PathVariable Long id) {
-        if (appointments.countBySlotIdAndStatusNot(id, AppointmentStatus.CANCELLED) > 0) {
-            throw new IllegalArgumentException("A slot with active bookings cannot be deleted");
+        if (appointments.countBySlotId(id) > 0) {
+            throw new IllegalArgumentException("A slot with appointment history cannot be deleted");
         }
         slots.deleteById(id);
         return Map.of("message", "Slot deleted");

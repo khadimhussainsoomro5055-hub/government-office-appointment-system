@@ -1,8 +1,8 @@
-name: Java CI
+name: Java CI - build and test
 
 on:
   push:
-    branches: [main, "sqe/**"]
+    branches: [main, "sqe/**", "fix/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:

@@ -60,6 +60,8 @@ public class BookingService {
         a.setSlot(slot);
         a.setAppointmentDate(slot.getAppointmentDate());
         a.setAppointmentTime(slot.getStartTime());
+        a.setCreatedAt(LocalDateTime.now(clock));
+        a.setLastStatusChangeAt(LocalDateTime.now(clock));
         a.setReferenceNumber(reference());
         a.setStatus(AppointmentStatus.BOOKED);
 
@@ -118,6 +120,7 @@ public class BookingService {
         h.setOldStatus(old);
         h.setNewStatus(next);
         h.setActor(actor);
+        h.setChangedAt(LocalDateTime.now(clock));
         history.save(h);
     }
 

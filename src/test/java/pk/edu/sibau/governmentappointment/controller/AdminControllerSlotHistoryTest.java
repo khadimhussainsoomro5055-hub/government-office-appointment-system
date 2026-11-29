@@ -10,6 +10,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.Authentication;
 
 import java.time.*;
 
@@ -55,6 +58,11 @@ class AdminControllerSlotHistoryTest {
         when(slots.findById(10L)).thenReturn(java.util.Optional.of(slot));
     }
 
+    private Authentication adminAuthentication() {
+        return new UsernamePasswordAuthenticationToken(
+                "admin@test.com", "", java.util.List.of(new SimpleGrantedAuthority("ROLE_ADMIN")));
+    }
+
     @Test
     void rejectsScheduleChangeWhenSlotHasAnyAppointmentHistory() {
         when(appointments.countBySlotId(10L)).thenReturn(1L);
@@ -68,7 +76,7 @@ class AdminControllerSlotHistoryTest {
 
         IllegalArgumentException error = assertThrows(
                 IllegalArgumentException.class,
-                () -> controller.updateSlot(10L, changedSchedule, () -> "admin@test.com"));
+                () -> controller.updateSlot(10L, changedSchedule, adminAuthentication()));
 
         assertTrue(error.getMessage().contains("appointment history"));
         assertEquals(LocalDate.now(clock).plusDays(2), slot.getAppointmentDate());

@@ -21,6 +21,7 @@ import pk.edu.sibau.governmentappointment.model.Role;
 import pk.edu.sibau.governmentappointment.model.User;
 import pk.edu.sibau.governmentappointment.repository.AppointmentRepository;
 import pk.edu.sibau.governmentappointment.repository.GovernmentServiceRepository;
+import pk.edu.sibau.governmentappointment.repository.HistoryRepository;
 import pk.edu.sibau.governmentappointment.repository.SlotRepository;
 import pk.edu.sibau.governmentappointment.repository.UserRepository;
 import pk.edu.sibau.governmentappointment.service.BookingService;
@@ -32,7 +33,8 @@ public class ConcurrencyTest {
     @Autowired private SlotRepository slots;
     @Autowired private UserRepository users;
     @Autowired private AppointmentRepository appointments;
-    @Autowired private GovernmentServiceRepository services; 
+    @Autowired private GovernmentServiceRepository services;
+    @Autowired private HistoryRepository history; 
 
     @Test
     void testConcurrentBooking_OnlyOneSeat() throws Exception {
@@ -125,7 +127,11 @@ public class ConcurrencyTest {
                             slotAppointments.add(appointment);
                         }
                     }
-                    appointments.deleteAll(slotAppointments);
+                    if (!slotAppointments.isEmpty()) {
+                        history.deleteByAppointment_IdIn(
+                                slotAppointments.stream().map(Appointment::getId).toList());
+                        appointments.deleteAll(slotAppointments);
+                    }
                 }
                 if (c1 != null) users.delete(c1);
                 if (c2 != null) users.delete(c2);

@@ -17,7 +17,7 @@ Citizen registration/login/logout, service catalogue, future slot availability, 
 - Slot deletion is rejected if any appointment history exists; capacity cannot be reduced below active non-cancelled bookings.
 - Admin summary and CSV export endpoints exist. Staff queue supports office-local date, time ordering, search, status filter and pagination.
 - Inactive staff are filtered at authentication; existing-session behaviour needs testing.
-- Current admin slot endpoints create, update and delete; a dedicated slot-deactivation endpoint was not found.
+- Current admin slot endpoints create, update and delete. FR-21 does not explicitly require a separate deactivation operation; confirm whether the active flag should be manageable by administrators.
 
 ## 4. Out of scope
 Live government/national identity integration, official document issuance/verification, payments, external notifications, multiple branches, citizen rescheduling, waitlists and walk-in ticket generation.

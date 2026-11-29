@@ -1,70 +1,77 @@
-# Requirements Traceability Matrix (RTM)
+# Requirements Traceability Matrix — Government Office Appointment & Queue Management System
 
-**Baseline:** SRS FR-01–FR-34 and NFR-01–NFR-15.  
-**Planned** means a test is linked. **Implemented evidence** means source inspection indicates code exists. **Verified** requires an executed test and evidence; no requirement is marked Verified here.
+**Course:** Software Quality Engineering  
+**Project:** Government Office Appointment & Queue Management System  
+**Requirement baseline:** SRS FR-01–FR-34 and NFR-01–NFR-15
 
-## 1. Functional requirements
-| SRS ID | Requirement | Test cases | Current implementation evidence | Status |
-|---|---|---|---|---|
-| FR-01 | Citizen registration | TC-AUTH-01, 02 | AuthController/AuthService and DTO tests | Not Run |
-| FR-02 | Email/password login | TC-AUTH-03 | AuthService/SecurityConfig BCrypt provider | Not Run |
-| FR-03 | Logout all roles | TC-AUTH-04 | SecurityConfig logout endpoint | Not Run |
-| FR-04 | Active service catalogue | TC-BOOK-01 | PublicController services endpoint | Not Run |
-| FR-05 | Available future slots | TC-BOOK-01, 05 | PublicController filters active future slots/office hours | Not Run |
-| FR-06 | Book a slot | TC-BOOK-02, 06 | BookingService transactional workflow | Not Run |
-| FR-07 | Own upcoming/past bookings | TC-BOOK-07 | Owner-scoped paginated API/counts; UI grouping needs verification | Not Run |
-| FR-08 | Citizen cancellation | TC-BOOK-08 | Owner-scoped future Booked cancellation | Not Run |
-| FR-09 | Unique non-guessable reference | TC-BOOK-02, 03 | SecureRandom APT-YYYY + 8 chars; unique DB column | Not Run |
-| FR-10 | Concurrency/capacity | TC-BOOK-04, 05 | Transaction and pessimistic slot lock | Not Run |
-| FR-11 | Confirmation details | TC-BOOK-02 | API response includes reference/service/date/time | Not Run |
-| FR-12 | Staff authentication | TC-AUTH-05 | Admin staff creation and active-user authentication filter | Not Run |
-| FR-13 | Office-local queue | TC-STAFF-01 | Injected Clock and time ordering | Not Run |
-| FR-14 | Reference/name search | TC-STAFF-02 | Exact reference or case-insensitive partial name query | Not Run |
-| FR-15 | Mark Arrived | TC-STAFF-03 | Booked→Arrived transition | Not Run |
-| FR-16 | Status workflow | TC-STAFF-03–05 | BookingService transition validation; policy requires confirmation | Not Run |
-| FR-17 | Admin authentication | TC-AUTH-05, TC-ADMIN-08 | Environment-based DataInitializer | Not Run |
-| FR-18 | Create service | TC-ADMIN-01 | AdminController POST /services | Not Run |
-| FR-19 | Update/deactivate service | TC-ADMIN-02 | AdminController PUT/deactivate | Not Run |
-| FR-20 | Staff account create/update/deactivate | TC-ADMIN-03 | AdminController staff endpoints | Not Run |
-| FR-21 | Create/manage slots | TC-ADMIN-04, 05 | Create/update/delete present; no separate slot deactivation operation is specified in FR-21; current slot entity does have an active flag | Partial: slot deactivation not evidenced |
-| FR-22 | Status totals/date range | TC-ADMIN-06, 07 | Summary and CSV endpoints | Not Run |
-| FR-23 | Role permissions | TC-STAFF-06, TC-ADMIN-08, TC-SEC-01 | SecurityConfig route matchers | Not Run |
-| FR-24 | Validation | TC-BOOK-05, TC-ADMIN-01, 04 | DTO/domain validation; full matrix pending | Not Run |
-| FR-25 | Controlled errors | TC-SEC-06 | API exception handler/tests exist | Not Run |
-| FR-26 | MySQL persistence | TC-DB-01, 02 | JPA entities/repositories | Not Run |
-| FR-27 | Normalized duplicate email | TC-AUTH-02, TC-ADMIN-03 | Trimming/lowercase and case-insensitive checks | Not Run |
-| FR-28 | Citizen ownership | TC-BOOK-07, 08, TC-SEC-02 | Owner-scoped list and cancellation query | Not Run |
-| FR-29 | Capacity/occupied slot protection | TC-ADMIN-05 | Capacity floor; deletion rejects any appointment history | Not Run |
-| FR-30 | Preserve service history | TC-ADMIN-02 | Service deactivation toggles active flag, not delete | Not Run |
-| FR-31 | Timestamps/status history | TC-STAFF-03, TC-AUDIT-01 | Appointment/history entities and BookingService | Not Run |
-| FR-32 | Block inactive staff | TC-AUTH-05, TC-ADMIN-03 | UserDetailsService filters inactive users | Existing session behaviour unverified |
-| FR-33 | Pagination/filtering | TC-BOOK-07, TC-STAFF-06, TC-ADMIN-09 | Pageable endpoints; verify UI/filter coverage | Not Run |
-| FR-34 | Secure admin bootstrap | TC-AUTH-05, TC-SEC-05 | DataInitializer reads APP_INITIAL_ADMIN_* env vars | Not Run |
+## 1. Functional requirements traceability
 
-## 2. Non-functional requirements
-| SRS ID | Requirement | Test case | Evidence/gap | Status |
-|---|---|---|---|---|
-| NFR-01 | Usability | TC-NFR-01 | No UAT result supplied | Not Run |
-| NFR-02 | Atomicity/integrity | TC-BOOK-04, 06, TC-DB-02 | Transaction/lock exist; DB failure/concurrency test needed | Not Run |
-| NFR-03 | Performance | TC-NFR-02 | No benchmark results | Not Run |
-| NFR-04 | Password security | TC-AUTH-03, TC-SEC-05 | BCrypt configured | Not Run |
-| NFR-05 | Accessibility | TC-NFR-03 | Manual audit needed | Not Run |
-| NFR-06 | 50-user load | TC-NFR-04 | No reproducible load script/results | Not Run |
-| NFR-07 | Application security | TC-SEC-03, 04 | CSRF configured; injection/XSS tests pending | Not Run |
-| NFR-08 | Backup/recovery | TC-NFR-05 | No restore evidence | Not Run |
-| NFR-09 | Maintainability | TC-NFR-06 | Review process exists; evidence pending | Not Run |
-| NFR-10 | Portability | TC-NFR-07 | No Windows/Linux run evidence | Not Run |
-| NFR-11 | Browser compatibility | TC-NFR-08 | No browser matrix | Not Run |
-| NFR-12 | Availability | TC-NFR-09 | No uptime measurement | Not Run |
-| NFR-13 | Scalability | TC-NFR-10 | No 100-service/1,000-slot measurement | Not Run |
-| NFR-14 | Auditability | TC-AUDIT-01 | Status history exists; admin audit trail not evidenced | Partial |
-| NFR-15 | Configuration security | TC-SEC-05 | Environment config used; repo/history/runtime review pending | Not Run |
+| SRS ID | Requirement | Test case IDs | Coverage status |
+|---|---|---|---|
+| FR-01 | Citizen registration | TC-AUTH-01, TC-AUTH-02 | Planned |
+| FR-02 | Email/password authentication | TC-AUTH-03 | Planned |
+| FR-03 | Sign-out for all authenticated roles | TC-AUTH-04 | Planned |
+| FR-04 | Display active services | TC-BOOK-01 | Planned |
+| FR-05 | Display available dates and time slots | TC-BOOK-01, TC-BOOK-05 | Planned |
+| FR-06 | Book an available slot | TC-BOOK-02, TC-BOOK-06 | Planned |
+| FR-07 | Display citizen's upcoming and past bookings | TC-BOOK-07 | Planned |
+| FR-08 | Cancel eligible future booking | TC-BOOK-08 | Planned |
+| FR-09 | Generate unique, non-guessable reference | TC-BOOK-02, TC-BOOK-03 | Planned |
+| FR-10 | Enforce slot capacity including concurrent requests | TC-BOOK-04, TC-BOOK-05 | Planned |
+| FR-11 | Display booking confirmation details | TC-BOOK-02 | Planned |
+| FR-12 | Staff authentication | TC-AUTH-05 | Planned |
+| FR-13 | Display office-local daily queue in time order | TC-STAFF-01 | Planned |
+| FR-14 | Search by exact reference or citizen name | TC-STAFF-02 | Planned |
+| FR-15 | Mark eligible booked appointment as Arrived | TC-STAFF-03 | Planned |
+| FR-16 | Enforce appointment status workflow | TC-STAFF-03, TC-STAFF-04, TC-STAFF-05 | Planned |
+| FR-17 | Administrator authentication | TC-AUTH-05, TC-ADMIN-08 | Planned |
+| FR-18 | Create service | TC-ADMIN-01 | Planned |
+| FR-19 | Update or deactivate service | TC-ADMIN-02 | Planned |
+| FR-20 | Create, update and deactivate Staff accounts | TC-ADMIN-03 | Planned |
+| FR-21 | Create and manage appointment slots | TC-ADMIN-04, TC-ADMIN-05 | Planned |
+| FR-22 | View appointment totals by status and date range | TC-ADMIN-06, TC-ADMIN-07 | Planned |
+| FR-23 | Enforce role permissions | TC-STAFF-06, TC-ADMIN-08, TC-SEC-01 | Planned |
+| FR-24 | Validate required fields and business constraints | TC-AUTH-02, TC-BOOK-05, TC-ADMIN-01, TC-ADMIN-04 | Planned |
+| FR-25 | Return controlled errors without exposing sensitive details | TC-SEC-06 | Planned |
+| FR-26 | Persist application data in MySQL | TC-DB-01, TC-DB-02 | Planned |
+| FR-27 | Reject duplicate emails ignoring case and surrounding whitespace | TC-AUTH-02, TC-ADMIN-03 | Planned |
+| FR-28 | Protect citizen booking ownership | TC-BOOK-07, TC-BOOK-08, TC-SEC-02 | Planned |
+| FR-29 | Protect slot capacity and deletion rules | TC-ADMIN-05 | Planned |
+| FR-30 | Preserve historical appointments after service deactivation | TC-ADMIN-02 | Planned |
+| FR-31 | Record creation/status timestamps and status history actor | TC-STAFF-03, TC-AUDIT-01 | Planned |
+| FR-32 | Block deactivated Staff from sign-in and protected functions | TC-AUTH-05, TC-ADMIN-03, TC-STAFF-06 | Planned |
+| FR-33 | Support pagination or date/status filtering | TC-BOOK-07, TC-STAFF-06, TC-ADMIN-09 | Planned |
+| FR-34 | Secure initial Administrator provisioning | TC-AUTH-05, TC-SEC-05 | Planned |
 
-## 3. Coverage summary
-- Functional requirements mapped: **34/34**.
-- Non-functional requirements mapped: **15/15**.
-- Planned test cases: **47**.
-- Verified requirements: **0** until execution evidence is attached.
-- Open implementation/specification follow-ups: confirmation of slot lifecycle expectations (FR-21), administrative audit trail (NFR-14), status-policy agreement (FR-16), existing-session behaviour after staff deactivation (FR-32), and citizen upcoming/past presentation (FR-07).
+## 2. Non-functional requirements traceability
 
-A mapped requirement is not automatically implemented, tested or passed.
+| SRS ID | Quality requirement | Test case IDs | Coverage status |
+|---|---|---|---|
+| NFR-01 | Usability | TC-NFR-01 | Planned |
+| NFR-02 | Reliability and transaction integrity | TC-BOOK-04, TC-BOOK-06, TC-BOOK-08, TC-DB-02 | Planned |
+| NFR-03 | Performance | TC-NFR-02 | Planned |
+| NFR-04 | Password security | TC-AUTH-03, TC-SEC-05 | Planned |
+| NFR-05 | Accessibility | TC-NFR-03 | Planned |
+| NFR-06 | 50-concurrent-user load | TC-NFR-04 | Planned |
+| NFR-07 | Application security | TC-SEC-03, TC-SEC-04 | Planned |
+| NFR-08 | Backup and recovery | TC-NFR-05 | Planned |
+| NFR-09 | Maintainability | TC-NFR-06 | Planned |
+| NFR-10 | Windows/Linux portability | TC-NFR-07 | Planned |
+| NFR-11 | Browser compatibility | TC-NFR-08 | Planned |
+| NFR-12 | Availability | TC-NFR-09 | Planned |
+| NFR-13 | Scalability | TC-NFR-10 | Planned |
+| NFR-14 | Auditability | TC-AUDIT-01 | Planned |
+| NFR-15 | Configuration security | TC-SEC-05 | Planned |
+
+## 3. Traceability summary
+
+| Measure | Coverage |
+|---|---:|
+| Functional requirements | 34 |
+| Functional requirements mapped to test cases | 34 |
+| Non-functional requirements | 15 |
+| Non-functional requirements mapped to test cases | 15 |
+| Total requirements mapped | 49 |
+| Planned test cases | 47 |
+
+A requirement is considered verified only after its linked test case has been executed, the expected result has been observed and supporting evidence has been recorded.

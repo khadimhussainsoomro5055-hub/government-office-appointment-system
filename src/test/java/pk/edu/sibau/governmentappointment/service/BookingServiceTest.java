@@ -90,4 +90,58 @@ class BookingServiceTest {
         verify(appointments).save(any(Appointment.class));
         verify(history).save(any(AppointmentStatusHistory.class));
     }
+
+    @Test
+    void citizenCannotCancelAnotherCitizensAppointment() {
+        when(appointments.findByIdAndCitizenId(99L, 42L)).thenReturn(Optional.empty());
+
+        assertThrows(IllegalArgumentException.class, () -> bookingService.cancel(99L, citizen));
+
+        verify(appointments, never()).save(any(Appointment.class));
+    }
+
+    @Test
+    void citizenCanCancelTheirOwnFutureBookedAppointment() {
+        Appointment appointment = new Appointment();
+        appointment.setId(15L);
+        appointment.setCitizen(citizen);
+        appointment.setSlot(slot);
+        appointment.setAppointmentDate(slot.getAppointmentDate());
+        appointment.setStatus(AppointmentStatus.BOOKED);
+        when(appointments.findByIdAndCitizenId(15L, 42L)).thenReturn(Optional.of(appointment));
+
+        bookingService.cancel(15L, citizen);
+
+        assertEquals(AppointmentStatus.CANCELLED, appointment.getStatus());
+        verify(appointments).save(appointment);
+        verify(history).save(any(AppointmentStatusHistory.class));
+    }
+
+    @Test
+    void rejectsInvalidAppointmentStatusTransition() {
+        Appointment appointment = new Appointment();
+        appointment.setId(18L);
+        appointment.setStatus(AppointmentStatus.BOOKED);
+        when(appointments.findById(18L)).thenReturn(Optional.of(appointment));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> bookingService.changeStatus(18L, AppointmentStatus.COMPLETED, citizen));
+
+        verify(appointments, never()).save(any(Appointment.class));
+    }
+
+    @Test
+    void allowsNextAppointmentStatusTransition() {
+        Appointment appointment = new Appointment();
+        appointment.setId(19L);
+        appointment.setStatus(AppointmentStatus.BOOKED);
+        when(appointments.findById(19L)).thenReturn(Optional.of(appointment));
+
+        Appointment updated = bookingService.changeStatus(19L, AppointmentStatus.ARRIVED, citizen);
+
+        assertEquals(AppointmentStatus.ARRIVED, updated.getStatus());
+        verify(appointments).save(appointment);
+        verify(history).save(any(AppointmentStatusHistory.class));
+    }
+
 }

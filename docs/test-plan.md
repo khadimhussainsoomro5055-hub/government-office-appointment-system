@@ -1,43 +1,55 @@
 # Test Plan — Government Office Appointment & Queue Management System
 
-## 1. Introduction
-This plan defines the scope, approach, resources, schedule and completion criteria for testing the Government Office Appointment & Queue Management System. The approved SRS and SDS are the sources of expected behaviour. Testing covers citizen booking, staff queue handling and administrator slot management, with particular attention to authorization and appointment data integrity.
+**Baseline:** Current repository SRS FR-01–FR-34 and NFR-01–NFR-15.  
+**Status:** Test design only; no execution is claimed.
 
-## 2. Test Items
-- Citizen registration, authentication, service discovery and slot availability.
-- Appointment booking, unique reference generation, capacity enforcement, booking history and cancellation.
-- Staff daily queue, appointment search and status workflow.
-- Administrator service, slot and staff-account management.
-- Server-side validation, role-based access, persistence, controlled errors and quality requirements.
+## 1. Purpose and scope
+This plan supersedes the earlier eight-requirement-group exercise scope. The full SRS is now the baseline. Every functional and non-functional requirement is mapped in docs/rtm.md. A planned test link does not mean the feature is implemented or passed.
 
-## 3. Features to Be Tested
-The test scope includes the eight requirement groups selected for this exercise: booking/reference generation (FR-06, FR-09), citizen cancellation and ownership protection (FR-08, FR-28), slot capacity protection (FR-10), the staff daily queue (FR-13), appointment status updates (FR-16), administrator slot management (FR-21, FR-29), server-side input validation (FR-24), and duplicate-email validation (FR-27). Positive, negative and boundary conditions will be included. The detailed cases and links are recorded in `docs/test-cases.md` and `docs/rtm.md`.
+## 2. Test items
+Citizen registration/login/logout, service catalogue, future slot availability, booking/reference/confirmation/capacity/cancellation/history; staff queue/search/status/filter/pagination; administrator service/slot/staff management, summaries and CSV export; role security, ownership, validation, controlled errors, persistence, status audit and administrator provisioning; usability, accessibility, performance, load, portability, browser compatibility, availability, scalability, backup/restore, maintainability and configuration security.
 
-## 4. Features Not to Be Tested
-Live government or national identity integrations, official document issuance/verification, payments, external SMS/WhatsApp/email notifications, multiple office branches, citizen rescheduling, automated waitlists and walk-in ticket generation are excluded because they are outside the approved project scope. Fine calculation and library borrowing limits are also not applicable to this appointment system. Full production-scale penetration testing and third-party infrastructure certification are not part of this manual exercise.
+## 3. Implementation-aware notes
+- Booking uses a transaction and pessimistic slot lock. Verify concurrency against MySQL using independent transactions; Mockito tests do not prove DB locking.
+- Reference format in code is APT-YYYY followed by eight SecureRandom characters.
+- Public slot listing begins on the next office-local day; same-day booking is rejected. Use future dates for successful booking tests.
+- Current transitions: Booked → Arrived → In Service → Completed; In Service → Cancelled is also accepted. Citizen cancellation is restricted to future Booked appointments. Confirm this policy and align SRS, UI, SDS and tests.
+- Slot deletion is rejected if any appointment history exists; capacity cannot be reduced below active non-cancelled bookings.
+- Admin summary and CSV export endpoints exist. Staff queue supports office-local date, time ordering, search, status filter and pagination.
+- Inactive staff are filtered at authentication; existing-session behaviour needs testing.
+- Current admin slot endpoints create, update and delete; a dedicated slot-deactivation endpoint was not found.
 
-## 5. Test Approach
-Testing will be performed manually against the running application using the browser and, where needed, controlled database fixtures or API requests. Test design uses positive and negative testing, equivalence partitioning, boundary-value analysis, state-transition testing and role/ownership checks. Each case must be executed with recorded test data, expected and actual results, status, tester, date, environment and evidence. A failure must be documented as a GitHub defect and linked from its test-case row; no result is considered passed without evidence.
+## 4. Out of scope
+Live government/national identity integration, official document issuance/verification, payments, external notifications, multiple branches, citizen rescheduling, waitlists and walk-in ticket generation.
 
-## 6. Pass/Fail Criteria
-- A test case passes only when the observed result matches every stated expected result and supporting evidence is recorded.
-- At least **95% of executed test cases** must pass for the exercise to meet its planned pass-rate target; blocked and not-run cases are excluded from the executed-case denominator and reported separately.
-- **Zero open Critical defects** are permitted for release readiness; any Critical failure blocks the release recommendation.
-- **100% of the eight selected requirement groups** must have at least one linked test case in the RTM.
-- Any unauthorized access, cross-citizen data disclosure, over-capacity booking or inconsistent appointment/capacity update is an automatic failure regardless of the overall pass rate.
+## 5. Approach
+Use unit, integration, system/end-to-end, static review and non-functional testing. Apply positive/negative/boundary, equivalence partition, state-transition, role-matrix, ownership, concurrency and persistence techniques. Non-functional checks cover UAT, accessibility, baseline performance, 50-user load, 100-service/1,000-slot scale, browser/OS compatibility, uptime and backup/restore.
 
-## 7. Test Deliverables
-- This test plan.
-- Twelve specified test cases with execution and defect-link fields.
-- Requirements Traceability Matrix.
-- Completed manual execution records and evidence links.
-- GitHub defect Issues for failures, with severity, priority and reproduction steps.
+## 6. Environment and data
+Use Java 17+, repository Spring Boot build and MySQL 8.x. Record OS, Java, Maven, MySQL/browser versions, commit SHA, office timezone/open/close time and test roles. Use synthetic data: two citizens, active/inactive staff, admin, active/inactive services, future/past/today slots and zero/one-remaining/full capacity fixtures. Reset or uniquely identify fixtures. Use disposable DB for concurrency and recovery.
 
-## 8. Environmental Needs
-Use the project build running with Java 17+, Spring Boot and MySQL 8.x, following the repository setup instructions. Record operating system, browser/version, application build or commit SHA, database version and test account roles for each execution. Use synthetic citizen records and test-only data; do not use real personal information. Prepare Citizen, Staff and Administrator accounts and known services/slots with controlled capacities.
+## 7. Entry criteria
+Approved SRS/SDS baseline and commit SHA; successful application/database startup; test accounts and fixtures available; status/cancellation policy confirmed.
 
-## 9. Schedule and Responsibilities
-The exercise is planned for approximately three hours: test environment and data preparation (20 minutes), review and execution of twelve cases (100 minutes), RTM verification and defect recording (40 minutes), and evidence review/reporting (20 minutes). The project team members share execution and peer review; the person executing a case records the actual result and evidence. The repository owner is responsible for confirming that reported defects are reproducible before prioritizing fixes.
+## 8. Exit criteria
+A case passes only with observed expected results and evidence. Target >=95% of executed cases pass; Not Run and Blocked are reported separately. Zero open Critical defects for release recommendation. Overbooking, cross-citizen disclosure, unauthorized privileged action, secret exposure or inconsistent transactions are automatic failures.
 
-## 10. Risks and Mitigations
-Concurrent booking and cancellation can create inconsistent capacity if transactions are not atomic; use controlled final-slot tests and inspect persisted state. Role-based checks may be correct in the interface but missing at the server boundary; test protected endpoints directly as well as through the browser. Shared test data can affect outcomes, so reset or uniquely identify fixtures before each run. Environment or timezone differences can affect the office-local daily queue; record the configured timezone and test date.
+## 9. Deliverables and execution evidence
+Maintain this plan, detailed cases, RTM, execution log, GitHub defects and non-functional evidence. Each run records tester, timestamp, environment, commit SHA, actual result, status and evidence. Store JMeter plan/results, UAT records, browser/accessibility matrix, backup/restore logs and availability measurements.
+
+## 10. Responsibilities
+Khadim Hussain — Development and defect fixes; Liza Lott — Automated Testing; Attiqa Sarwar — Static Testing. All may perform assigned manual/UAT runs and peer review. Static review is not runtime execution; automated tests are not manual UAT.
+
+## 11. Risks
+| Risk | Mitigation |
+|---|---|
+| Concurrent requests exceed capacity | Independent DB transactions and committed-row verification |
+| Shared data contaminates cases | Reset DB or use unique fixtures |
+| Timezone affects queue | Fix timezone and test around midnight |
+| Security only exists in UI | Call protected endpoints with each role |
+| Results lack evidence | Require logs/screenshots/exports and commit SHA |
+| Load test not reproducible | Store JMeter plan, dataset, ramp-up and duration |
+| Backup restore fails | Restore into clean DB and compare records |
+
+## 12. Execution status
+All cases in docs/test-cases.md remain Not Run until executed with evidence. Existing automated tests provide partial coverage only and do not prove the full manual or non-functional suite passed.

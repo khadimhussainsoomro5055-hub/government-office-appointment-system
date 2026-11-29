@@ -48,7 +48,6 @@ The database stores users, services, appointment slots, appointments and appoint
 ## Software Quality Engineering documents
 
 - [Deliverable 4 — Software Quality Assurance Plan](docs/software-quality-assurance-plan.md)
-- [Deliverable 5 — Review and Implementation Gap Analysis](docs/deliverable-5-review-and-gap-analysis.md)
 - [Test Plan](docs/test-plan.md)
 - [Test Cases](docs/test-cases.md)
 - [Requirements Traceability Matrix](docs/rtm.md)

@@ -63,8 +63,8 @@
 ## 3. Coverage summary
 - Functional requirements mapped: **34/34**.
 - Non-functional requirements mapped: **15/15**.
-- Planned test cases: **42**.
+- Planned test cases: **47**.
 - Verified requirements: **0** until execution evidence is attached.
-- Open implementation/specification follow-ups: slot deactivation (FR-21), administrative audit trail (NFR-14), status-policy agreement (FR-16), existing-session behaviour after staff deactivation (FR-32), and citizen upcoming/past presentation (FR-07).
+- Open implementation/specification follow-ups: confirmation of slot lifecycle expectations (FR-21), administrative audit trail (NFR-14), status-policy agreement (FR-16), existing-session behaviour after staff deactivation (FR-32), and citizen upcoming/past presentation (FR-07).
 
 A mapped requirement is not automatically implemented, tested or passed.

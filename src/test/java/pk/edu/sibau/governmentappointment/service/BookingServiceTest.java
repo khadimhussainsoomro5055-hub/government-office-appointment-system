@@ -1,13 +1,14 @@
 package pk.edu.sibau.governmentappointment.service;
 
+import pk.edu.sibau.governmentappointment.config.OfficeHours;
 import pk.edu.sibau.governmentappointment.model.*;
 import pk.edu.sibau.governmentappointment.repository.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Optional;
@@ -22,22 +23,32 @@ public class BookingServiceTest {
     @Mock private SlotRepository slots;
     @Mock private AppointmentRepository appointments;
     @Mock private HistoryRepository history;
-    @InjectMocks private BookingService bookingService;
 
+    private BookingService bookingService;
     private User citizen;
     private AppointmentSlot slot;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        citizen = new User(); citizen.setId(1L);
+
+        // Supply the constructor dependencies explicitly. @InjectMocks previously
+        // left Clock and OfficeHours null, causing tests to fail before assertions.
+        Clock clock = Clock.systemDefaultZone();
+        OfficeHours officeHours = new OfficeHours("09:00", "17:00");
+        bookingService = new BookingService(slots, appointments, history, clock, officeHours);
+
+        citizen = new User();
+        citizen.setId(1L);
+
         slot = new AppointmentSlot();
         slot.setId(10L);
         slot.setActive(true);
-        slot.setCapacity(1); // Boundary Value: Capacity is 1
-        slot.setAppointmentDate(LocalDate.now().plusDays(1)); // Future date
+        slot.setCapacity(1); // Boundary Value: capacity is 1
+        slot.setAppointmentDate(LocalDate.now(clock).plusDays(1));
         slot.setStartTime(LocalTime.of(10, 0));
-        
+        slot.setEndTime(LocalTime.of(10, 30));
+
         GovernmentService service = new GovernmentService();
         service.setActive(true);
         slot.setService(service);
@@ -46,25 +57,25 @@ public class BookingServiceTest {
     // --- NEGATIVE TESTING (Equivalence Partitioning) ---
     @Test
     void testBookPastSlot_ShouldThrowException() {
-        slot.setAppointmentDate(LocalDate.now().minusDays(1)); // Past date
+        slot.setAppointmentDate(LocalDate.now().minusDays(1));
         when(slots.findLockedById(10L)).thenReturn(Optional.of(slot));
 
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            bookingService.book(10L, citizen);
-        });
+        Exception exception = assertThrows(IllegalArgumentException.class,
+                () -> bookingService.book(10L, citizen));
+
         assertEquals("Only future appointment dates can be booked", exception.getMessage());
     }
 
     // --- BOUNDARY VALUE ANALYSIS ---
     @Test
     void testBookFullSlot_ShouldThrowException() {
-        // Slot capacity is 1, but there is already 1 booking
         when(slots.findLockedById(10L)).thenReturn(Optional.of(slot));
-        when(appointments.countBySlotIdAndStatusNot(10L, AppointmentStatus.CANCELLED)).thenReturn(1L);
+        when(appointments.countBySlotIdAndStatusNot(10L, AppointmentStatus.CANCELLED))
+                .thenReturn(1L);
 
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            bookingService.book(10L, citizen);
-        });
+        Exception exception = assertThrows(IllegalArgumentException.class,
+                () -> bookingService.book(10L, citizen));
+
         assertEquals("Slot is full/unavailable", exception.getMessage());
     }
 
@@ -72,7 +83,8 @@ public class BookingServiceTest {
     @Test
     void testBookValidSlot_ShouldGenerateReference() {
         when(slots.findLockedById(10L)).thenReturn(Optional.of(slot));
-        when(appointments.countBySlotIdAndStatusNot(10L, AppointmentStatus.CANCELLED)).thenReturn(0L);
+        when(appointments.countBySlotIdAndStatusNot(10L, AppointmentStatus.CANCELLED))
+                .thenReturn(0L);
         when(appointments.save(any(Appointment.class))).thenAnswer(i -> i.getArgument(0));
 
         Appointment result = bookingService.book(10L, citizen);

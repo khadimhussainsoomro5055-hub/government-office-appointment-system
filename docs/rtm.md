@@ -26,7 +26,7 @@
 | FR-18 | Create service | TC-ADMIN-01 | AdminController POST /services | Not Run |
 | FR-19 | Update/deactivate service | TC-ADMIN-02 | AdminController PUT/deactivate | Not Run |
 | FR-20 | Staff account create/update/deactivate | TC-ADMIN-03 | AdminController staff endpoints | Not Run |
-| FR-21 | Create/manage/deactivate slots | TC-ADMIN-04, 05 | Create/update/delete present; no dedicated deactivate endpoint found | Partial: slot deactivation not evidenced |
+| FR-21 | Create/manage slots | TC-ADMIN-04, 05 | Create/update/delete present; no separate slot deactivation operation is specified in FR-21; current slot entity does have an active flag | Partial: slot deactivation not evidenced |
 | FR-22 | Status totals/date range | TC-ADMIN-06, 07 | Summary and CSV endpoints | Not Run |
 | FR-23 | Role permissions | TC-STAFF-06, TC-ADMIN-08, TC-SEC-01 | SecurityConfig route matchers | Not Run |
 | FR-24 | Validation | TC-BOOK-05, TC-ADMIN-01, 04 | DTO/domain validation; full matrix pending | Not Run |

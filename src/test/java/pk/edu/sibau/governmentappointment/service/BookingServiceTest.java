@@ -145,4 +145,18 @@ class BookingServiceTest {
         verify(history).save(any(AppointmentStatusHistory.class));
     }
 
+
+    @Test
+    void rejectsSlotOutsideConfiguredOfficeHours() {
+        slot.setStartTime(LocalTime.of(17, 0));
+        slot.setEndTime(LocalTime.of(17, 20));
+
+        IllegalArgumentException error = assertThrows(
+                IllegalArgumentException.class,
+                () -> bookingService.book(7L, citizen));
+
+        assertEquals("The selected slot is outside office operating hours", error.getMessage());
+        verify(appointments, never()).save(any(Appointment.class));
+    }
+
 }

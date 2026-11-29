@@ -95,7 +95,7 @@ The documents below are maintained in this repository in Markdown so they can be
 | Test Evidence Runbook | [docs/evidence-runbook.md](docs/evidence-runbook.md) |
 | Deliverable 6 — Test Execution and Defect Report | [docs/test-reports/Deliverable6_testing_report.md](docs/test-reports/Deliverable6_testing_report.md) |
 | Deliverable 7 — Software Quality Metrics Report | [docs/test-reports/Deliverable7_Software_Quality_Metrics_Report.md](docs/test-reports/Deliverable7_Software_Quality_Metrics_Report.md) |
-| Deliverable 8 — Final Report | [Project final report attachment](../Deliverable8_Final_Report.docx) |
+| Deliverable 8 — Final Report | Original DOCX supplied with the project submission; not currently stored in this repository. |
 
 ## Original PDF reference documents
 

@@ -12,6 +12,8 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
 
     // ---------- SEAT / CAPACITY MATH ----------
 
+    long countBySlotId(Long slotId);
+
     long countBySlotIdAndStatusNot(Long slotId, AppointmentStatus status);
 
     boolean existsBySlotIdAndCitizenIdAndStatusNot(Long slotId, Long citizenId, AppointmentStatus status);

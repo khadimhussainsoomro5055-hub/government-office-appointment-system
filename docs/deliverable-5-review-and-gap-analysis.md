@@ -171,3 +171,49 @@ Therefore, Deliverable 5 should be described as a **test design and planned test
 - [Existing focused test cases](test-cases.md)
 - [Requirements traceability matrix](rtm.md)
 - [Software Quality Assurance Plan](software-quality-assurance-plan.md)
+
+
+---
+
+## 9. Repository alignment update — 29 November 2026
+
+This section supersedes any earlier recommendation in this review that described the old limited 12-case/70-case draft as the active repository test baseline. The current repository documents have now been synchronized:
+
+- `docs/software-requirements-specification.md`: Section 7 now points to the current test catalogue and RTM.
+- `docs/software-design-specification.md`: corrected reference format, slot capacity model and implemented status transitions.
+- `docs/test-plan.md`: expanded from eight selected requirement groups to the full SRS scope.
+- `docs/test-cases.md`: expanded to 47 planned cases covering functional, security, data-integrity and non-functional requirements.
+- `docs/rtm.md`: maps all 34 functional and 15 non-functional requirements to test cases and distinguishes planned coverage from source evidence and execution verification.
+
+### Current implementation observations
+
+1. Booking is transactional and locks a slot using a pessimistic write lock. This is implementation evidence, not proof of race-free operation under MySQL concurrency.
+2. Reference generation is `APT-YYYY` plus eight random characters from `SecureRandom`; the database column is unique.
+3. Successful bookings must use future dates. Public slot discovery starts from the next office-local day and BookingService rejects same-day/past appointments.
+4. Staff queue supports office-local date, ascending appointment time, search, status filtering and pagination.
+5. Administrator endpoints include service and staff management, slot create/update/delete, date-range summary and CSV export.
+6. The current AdminController has no dedicated slot-deactivation endpoint. Confirm whether deactivation is required by the product interpretation of slot management; if required, implement it and add an endpoint/UI test.
+7. Status transitions currently allow Booked→Arrived, Arrived→In Service, In Service→Completed and In Service→Cancelled. Confirm the cancellation transition with the instructor/product owner and align SRS/UI/tests.
+8. Appointment status history records actor and timestamp. A separate audit record for service, slot and staff-account administration was not evidenced in the inspected AdminController; verify and implement if NFR-14 requires it.
+9. Inactive staff are filtered when authentication is built. Whether an already-authenticated staff session is immediately invalidated after deactivation remains unverified.
+10. Citizen booking API is owner-scoped and paginated with counts. Confirm that the browser UI clearly distinguishes upcoming and past bookings as stated by FR-07.
+
+### Remaining tests — execution required
+
+All 47 cases in the updated `docs/test-cases.md` remain Not Run until executed with evidence. Highest-priority work:
+
+- [ ] Run a real MySQL concurrency test for two requests competing for the final slot.
+- [ ] Execute a complete endpoint × role authorization matrix, including cross-citizen access.
+- [ ] Test logout/session invalidation and deactivation of staff with an existing session.
+- [ ] Verify duplicate email normalization (case and whitespace) for citizen and staff create/update.
+- [ ] Verify slot capacity reduction, deletion with appointment history and service deactivation/history preservation.
+- [ ] Test all valid and invalid appointment status transitions after the policy is approved.
+- [ ] Verify summary date boundaries, all status totals and CSV export.
+- [ ] Test pagination, filters, search and office-local date boundaries.
+- [ ] Test transaction rollback, controlled errors, CSRF, SQL injection and XSS.
+- [ ] Verify backup/restore, 50-user load, performance, 100 services/1,000 slots, UAT, accessibility, Windows/Linux, Chrome/Firefox/Edge and scheduled availability.
+- [ ] Review repository configuration and Git history for exposed credentials; rotate any credential that was previously committed.
+
+### Status statement
+
+The documentation is now aligned to the current SRS and inspected implementation. This does not mean all features are complete or all tests pass. The RTM intentionally records no requirement as Verified until an execution result and evidence are attached. Remaining implementation decisions and tests are listed above and in the updated RTM.

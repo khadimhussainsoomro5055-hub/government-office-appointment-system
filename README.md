@@ -16,7 +16,7 @@ A web application for citizen appointment booking and government-office queue ha
 3. Configure the environment variables:
    - `DB_URL` (default: jdbc:mysql://localhost:3306/government_appointment)
    - `DB_USERNAME` (default: root)
-   - `DB_PASSWORD`
+   - `DB_PASSWORD` (required; no password is stored in the repository)
    - `OFFICE_TIME_ZONE` (default: `Asia/Karachi`)
    - `OFFICE_OPEN_TIME` (default: `09:00`)
    - `OFFICE_CLOSE_TIME` (default: `17:00`)

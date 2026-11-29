@@ -1,65 +1,19 @@
-# Intended GitHub label catalogue.
-# This file documents labels only; it does NOT create labels in repository settings.
+# Labels synchronized to the repository by .github/workflows/sync-labels.yml
 - name: bug
   color: d73a4a
   description: Incorrect or unexpected system behaviour
 - name: enhancement
   color: a2eeef
   description: New capability or improvement
-- name: documentation
-  color: 0075ca
-  description: Documentation changes
-- name: task
-  color: 7057ff
-  description: Engineering or project task
 - name: testing
   color: 1d76db
   description: Test design, execution or automation
-- name: security
+- name: documentation
+  color: 0075ca
+  description: Documentation changes
+- name: high-priority
   color: b60205
-  description: Authentication, authorization, privacy or security concern
-- name: ui/ux
-  color: c5def5
-  description: Interface, accessibility or usability
-- name: backend
+  description: Work requiring high priority attention
+- name: quality
   color: 5319e7
-  description: Backend or API work
-- name: frontend
-  color: 0e8a16
-  description: Browser interface work
-- name: database
-  color: 006b75
-  description: Schema, persistence or data integrity
-- name: priority: critical
-  color: b60205
-  description: Immediate attention required
-- name: priority: high
-  color: d93f0b
-  description: High priority
-- name: priority: medium
-  color: fbca04
-  description: Medium priority
-- name: priority: low
-  color: 0e8a16
-  description: Low priority
-- name: severity: critical
-  color: b60205
-  description: Severe security or data-integrity impact
-- name: severity: high
-  color: d93f0b
-  description: Major workflow impact
-- name: severity: medium
-  color: fbca04
-  description: Significant but recoverable impact
-- name: severity: low
-  color: 0e8a16
-  description: Minor impact or workaround available
-- name: status: in progress
-  color: 1d76db
-  description: Work is underway
-- name: status: testing
-  color: 5319e7
-  description: Awaiting verification
-- name: status: blocked
-  color: 000000
-  description: Blocked by a dependency
+  description: Software quality, standards and process improvement

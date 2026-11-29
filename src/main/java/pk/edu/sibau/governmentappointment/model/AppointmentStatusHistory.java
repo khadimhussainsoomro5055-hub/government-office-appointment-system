@@ -1,4 +1,5 @@
 package pk.edu.sibau.governmentappointment.model;
+
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;

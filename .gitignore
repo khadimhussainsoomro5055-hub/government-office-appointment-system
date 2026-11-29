@@ -1,9 +1,53 @@
+# Build output
 target/
+build/
+out/
+
+# IDE and editor files
 .idea/
 .vscode/
 *.iml
+*.swp
+*.swo
+
+# Operating system files
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables and local configuration
 .env
 .env.*
 !.env.example
+**/application-local.properties
+**/application-secret.properties
+**/application-*.local.properties
+**/application-*.secret.properties
+
+# Credentials, certificates, and private keys
+.secrets/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Logs and runtime files
 *.log
+logs/
+*.pid
+
+# Database files, exports, and backups
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+*.bak
+*.backup
+
+# Temporary files
+*.tmp
+*.temp

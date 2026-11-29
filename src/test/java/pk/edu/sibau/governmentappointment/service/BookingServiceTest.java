@@ -49,7 +49,7 @@ class BookingServiceTest {
         slot.setEndTime(LocalTime.of(10, 20));
         slot.setCapacity(2);
 
-        when(slots.findLockedById(7L)).thenReturn(Optional.of(slot));
+        lenient().when(slots.findLockedById(7L)).thenReturn(Optional.of(slot));
     }
 
     @Test

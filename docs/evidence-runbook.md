@@ -38,7 +38,22 @@ $env:APP_INITIAL_ADMIN_PASSWORD = "Replace-With-A-Strong-Test-Password!"
 
 After the first Administrator has been created, the application can start without these two variables. Do not use a real or reused password.
 
-## 3. Run all automated tests
+## 3. Configure and run the MySQL concurrency integration test
+
+The automated `BookingConcurrencyMySqlIntegrationTest` requires a separate disposable MySQL 8 database. It creates its own JPA test schema using `create-drop`. Do not point these variables at the application database or any database containing records you need to keep.
+
+Example for a local MySQL server listening on port 3307:
+
+```powershell
+$env:MYSQL_TEST_URL = "jdbc:mysql://localhost:3307/appointment_test?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+$env:MYSQL_TEST_USERNAME = "root"
+$env:MYSQL_TEST_PASSWORD = "YOUR_LOCAL_DATABASE_PASSWORD"
+mvn -Dtest=BookingConcurrencyMySqlIntegrationTest test
+```
+
+The test starts two independent transactions for two citizens competing for the final place in a capacity-one slot. It passes only when exactly one booking succeeds and the persisted active-booking count remains one. If `MYSQL_TEST_URL` is not configured, JUnit skips this test; a skipped result is not a pass. GitHub Actions configures a separate MySQL 8 service for this test.
+
+## 4. Run all automated tests
 
 From the project root:
 
@@ -62,7 +77,7 @@ Select-String -Path "target/surefire-reports/*.txt" -Pattern "Tests run:"
 
 If a test fails, do not edit the report to show Pass. Save the failure output, open the corresponding XML/text report, log a defect, fix the cause and rerun the affected tests plus the full suite.
 
-## 4. Run the application for system tests
+## 5. Run the application for system tests
 
 ```powershell
 mvn spring-boot:run
@@ -79,7 +94,7 @@ Use synthetic accounts for Citizen, Staff and Administrator. Capture evidence fo
 
 For the administrative audit log, sign in as Administrator and request `GET /api/admin/audit-logs`. Confirm that service, slot and staff create/update/deactivate/delete actions record actor, action, entity and timestamp. The log must not contain passwords, password hashes, session tokens or other secrets.
 
-## 5. Verify slot-history protection
+## 6. Verify slot-history protection
 
 Use a slot with no appointments and a slot that has at least one appointment record (including cancelled history).
 
@@ -91,7 +106,7 @@ Use a slot with no appointments and a slot that has at least one appointment rec
 
 Record request/response evidence with test data IDs, but redact cookies and CSRF tokens.
 
-## 6. Concurrency test (manual two-session evidence)
+## 7. Concurrency test (manual two-session evidence)
 
 Run against a disposable MySQL test database and a slot with exactly one place remaining.
 
@@ -103,7 +118,7 @@ Run against a disposable MySQL test database and a slot with exactly one place r
 
 A single sequential double-click is not concurrency evidence. Record timestamps, both response outcomes, slot ID and final active booking count. Do not label this test Pass unless the concurrent execution and database result are retained.
 
-## 7. Non-functional evidence
+## 8. Non-functional evidence
 
 The following checks require separate execution evidence and are not established merely by a passing unit-test suite:
 
@@ -120,13 +135,13 @@ The following checks require separate execution evidence and are not established
 
 Do not invent measurements or claim these checks passed without executing them.
 
-## 8. UAT evidence
+## 9. UAT evidence
 
-Use at least five representative participants if that remains the agreed UAT sample. Record participant code (not unnecessary personal information), role, task ID, start/end time, completion result, whether assistance was needed, issues and comments.
+Use a recorded sample of 10 representative participants for the current test-case plan. Record participant code (not unnecessary personal information), role, task ID, start/end time, completion result, whether assistance was needed, issues and comments.
 
 For the stated UAT-01 acceptance criterion, a participant counts as successful only when the task is completed unaided within five minutes. Keep the raw participant records and calculate the acceptance result from those records.
 
-## 9. Evidence file naming
+## 10. Evidence file naming
 
 Use a consistent naming pattern, for example:
 

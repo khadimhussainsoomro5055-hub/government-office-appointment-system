@@ -186,11 +186,7 @@ public class AdminController {
         if (page < 0 || size < 1) {
             throw new IllegalArgumentException("Page must be zero or greater and size must be positive");
         }
-        Page<User> result = users.findByRole(
-                Role.STAFF,
-                PageRequest.of(page, Math.min(size, 100),
-                        Sort.by("fullName").ascending().and(Sort.by("id").ascending()))
-        );
+        Page<User> result = users.findByRole(Role.STAFF,PageRequest.of(page, Math.min(size, 100),Sort.by("fullName").ascending().and(Sort.by("id").ascending())));
         return Map.of(
                 "content", result.getContent().stream()
                         .map(u -> Map.<String, Object>of(

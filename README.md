@@ -47,6 +47,11 @@ The database stores users, services, appointment slots, appointments and appoint
 
 ## Software Quality Engineering documents
 
+- [Deliverable 1 — Project Proposal](docs/project-proposal.md)
+- [Deliverable 2 — Software Requirements Specification](docs/software-requirements-specification.md)
+- [Deliverable 3 — Software Design Specification](docs/software-design-specification.md)
+- [Deliverable 4 — Software Quality Assurance Plan](docs/software-quality-assurance-plan.md)
+- [Deliverable 5 — Test Plan and Test Cases](docs/deliverable-5-test-plan-and-test-cases.md)
 - [Deliverable 4 — Software Quality Assurance Plan](docs/software-quality-assurance-plan.md)
 - [Deliverable 5 — Test Plan and Test Cases](docs/deliverable-5-test-plan-and-test-cases.md)
 - [Test Plan](docs/test-plan.md)

@@ -95,7 +95,7 @@ class AdminControllerSlotHistoryTest {
                 1L, slot.getAppointmentDate(), slot.getStartTime(),
                 slot.getEndTime(), 6);
 
-        AppointmentSlot updated = controller.updateSlot(10L, capacityOnly, () -> "admin@test.com");
+        AppointmentSlot updated = controller.updateSlot(10L, capacityOnly, adminAuthentication());
 
         assertEquals(6, updated.getCapacity());
         verify(slots).save(slot);
@@ -115,7 +115,7 @@ class AdminControllerSlotHistoryTest {
                 slot.getEndTime(), 2);
 
         assertThrows(IllegalArgumentException.class,
-                () -> controller.updateSlot(10L, tooSmall, () -> "admin@test.com"));
+                () -> controller.updateSlot(10L, tooSmall, adminAuthentication()));
         verify(slots, never()).save(any());
     }
 }

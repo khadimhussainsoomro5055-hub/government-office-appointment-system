@@ -68,7 +68,7 @@ class AdminControllerSlotHistoryTest {
 
         IllegalArgumentException error = assertThrows(
                 IllegalArgumentException.class,
-                () -> controller.updateSlot(10L, changedSchedule));
+                () -> controller.updateSlot(10L, changedSchedule, () -> "admin@test.com"));
 
         assertTrue(error.getMessage().contains("appointment history"));
         assertEquals(LocalDate.now(clock).plusDays(2), slot.getAppointmentDate());
@@ -87,7 +87,7 @@ class AdminControllerSlotHistoryTest {
                 1L, slot.getAppointmentDate(), slot.getStartTime(),
                 slot.getEndTime(), 6);
 
-        AppointmentSlot updated = controller.updateSlot(10L, capacityOnly);
+        AppointmentSlot updated = controller.updateSlot(10L, capacityOnly, () -> "admin@test.com");
 
         assertEquals(6, updated.getCapacity());
         verify(slots).save(slot);
@@ -104,7 +104,7 @@ class AdminControllerSlotHistoryTest {
                 slot.getEndTime(), 2);
 
         assertThrows(IllegalArgumentException.class,
-                () -> controller.updateSlot(10L, tooSmall));
+                () -> controller.updateSlot(10L, tooSmall, () -> "admin@test.com"));
         verify(slots, never()).save(any());
     }
 }

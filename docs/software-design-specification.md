@@ -188,7 +188,52 @@ AdminAuditLog stores the actor email as an audit snapshot; it does not use a for
 - Office timezone and operating hours are configurable.
 - Database credentials and initial administrator credentials are supplied outside source control.
 
-## 6. User interface design
+## 6. User interface prototypes
+
+The following low-fidelity screen layouts define the main page regions and controls. They are role-based layout prototypes; the running browser interface is the implementation to be checked against them.
+
+### 6.1 Citizen registration
+
+| Region | Controls / content |
+|---|---|
+| Header | Government Office Appointment System |
+| Intro | Create your account; note that Staff and Administrator accounts are provisioned by an Administrator |
+| Form | Full name, email address, phone number, password, confirm password |
+| Actions | Create Account; Sign in link |
+
+### 6.2 Administrator dashboard
+
+| Region | Controls / content |
+|---|---|
+| Header | System title; signed-in administrator identity |
+| Summary cards | Active services; slots this week; bookings today; staff accounts |
+| Navigation | Services; Appointment Slots; Staff Accounts; Appointment Summary; Audit Logs |
+| Main panel | Create/edit service form and service table; slot form and slot table; staff form and staff table |
+| Reports | Date range, status totals and CSV export |
+| Audit panel | Paginated administrator actions with actor, entity, action and timestamp |
+
+### 6.3 Citizen dashboard
+
+| Region | Controls / content |
+|---|---|
+| Header | System title; signed-in citizen identity |
+| Welcome panel | Greeting and appointment-booking guidance |
+| Summary cards | Upcoming appointments; completed visits; services available |
+| Service panel | Active service cards with description, duration, availability and Book Appointment action |
+| Upcoming bookings | Reference, service, date, time, status and eligible Cancel action |
+| Past bookings | Reference, service, date and final status |
+
+### 6.4 Staff dashboard
+
+| Region | Controls / content |
+|---|---|
+| Header | System title; signed-in staff identity |
+| Summary cards | Appointments today; arrived/waiting; currently in service |
+| Search panel | Search by reference/citizen name and status filter |
+| Daily queue | Reference, citizen, service, time, status and permitted action |
+| Workflow actions | Mark Arrived; In Service; Complete; permitted cancellation action |
+
+## 7. User interface design
 
 The application provides:
 1. Public landing/service catalogue and sign-in/registration forms.
@@ -198,6 +243,6 @@ The application provides:
 
 UI screenshots are maintained as execution evidence under docs/evidence when captured. A screenshot is evidence of the displayed build and must include its build/commit and test-case reference in the execution record; screenshots must not be represented as prototype evidence if they were captured from a different build.
 
-## 7. Design verification
+## 8. Design verification
 
 Detailed implementation-aligned tests are maintained in docs/test-cases.md and docs/deliverable-5-test-plan-and-test-cases.md. Requirement mapping is in docs/rtm.md. The test documents are the test-design baseline; a test case is verified only after execution with actual result and retained evidence.

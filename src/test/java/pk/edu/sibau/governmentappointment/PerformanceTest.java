@@ -8,7 +8,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 @SpringBootTest
 @AutoConfigureMockMvc
 public class PerformanceTest {
@@ -32,7 +31,7 @@ public class PerformanceTest {
         // 4. Print the time so you can screenshot the console for your report!
         System.out.println("✅ API Response Time: " + duration + " ms");
 
-        // 5. Assert that it took less than 2000 milliseconds (2 seconds)
+        // 5. Assert that the duration is under 2000ms (2 seconds)
         assertTrue(duration < 2000, 
             "NFR-03 FAILED: API took " + duration + " ms, which is over the 2000ms threshold.");
     }

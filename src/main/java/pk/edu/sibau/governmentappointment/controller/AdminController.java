@@ -126,6 +126,19 @@ public class AdminController {
     @PutMapping("/slots/{id}")
     public AppointmentSlot updateSlot(@PathVariable Long id, @Valid @RequestBody SlotRequest r) {
         AppointmentSlot s = slots.findById(id).orElseThrow();
+        long historyCount = appointments.countBySlotId(id);
+        if (historyCount > 0) {
+            boolean scheduleChanged =
+                    !s.getService().getId().equals(r.serviceId())
+                    || !s.getAppointmentDate().equals(r.appointmentDate())
+                    || !s.getStartTime().equals(r.startTime())
+                    || !s.getEndTime().equals(r.endTime());
+            if (scheduleChanged) {
+                throw new IllegalArgumentException(
+                        "A slot with appointment history cannot change its service, date or time");
+            }
+        }
+
         long active = appointments.countBySlotIdAndStatusNot(id, AppointmentStatus.CANCELLED);
         if (r.capacity() < active) {
             throw new IllegalArgumentException("Capacity cannot be lower than active bookings");

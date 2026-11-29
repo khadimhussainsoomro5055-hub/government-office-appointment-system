@@ -1,8 +1,10 @@
 package pk.edu.sibau.governmentappointment.controller;
 
+import pk.edu.sibau.governmentappointment.dto.AppointmentStatusRequest;
 import pk.edu.sibau.governmentappointment.model.*;
 import pk.edu.sibau.governmentappointment.repository.*;
 import pk.edu.sibau.governmentappointment.service.BookingService;
+import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
@@ -33,15 +35,12 @@ public class StaffController {
         return users.findByEmailIgnoreCase(a.getName()).orElseThrow();
     }
 
-    // ---------- QUEUE ----------
-
     @GetMapping("/appointments")
     public Map<String, Object> queue(@RequestParam(required = false) String search,
                                      @RequestParam(required = false) AppointmentStatus status,
                                      @RequestParam(defaultValue = "0") int page,
                                      @RequestParam(defaultValue = "10") int size) {
-        return pageView(
-                search == null || search.isBlank() ? null : search.trim(),
+        return pageView(search == null || search.isBlank() ? null : search.trim(),
                 status, page, size);
     }
 
@@ -74,19 +73,12 @@ public class StaffController {
         );
     }
 
-    // ---------- STATUS TRANSITION ----------
-
     @PostMapping("/appointments/{id}/status")
     public Map<String, Object> status(@PathVariable Long id,
-                                      @RequestBody Map<String, String> body,
+                                      @Valid @RequestBody AppointmentStatusRequest body,
                                       Authentication auth) {
-        return view(booking.changeStatus(
-                id,
-                AppointmentStatus.valueOf(body.get("status")),
-                current(auth)));
+        return view(booking.changeStatus(id, body.status(), current(auth)));
     }
-
-    // ---------- SAFE PROJECTION ----------
 
     private Map<String, Object> view(Appointment a) {
         return Map.of(

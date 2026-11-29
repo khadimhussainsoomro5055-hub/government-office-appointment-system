@@ -268,6 +268,21 @@ public class AdminController {
         );
     }
 
+    // ---------- ADMIN AUDIT LOG ----------
+
+    @GetMapping("/audit-logs")
+    public Map<String, Object> auditLogs(@RequestParam(defaultValue = "0") int page,
+                                         @RequestParam(defaultValue = "20") int size) {
+        if (page < 0 || size < 1) {
+            throw new IllegalArgumentException("Page must be zero or greater and size must be positive");
+        }
+        Page<AdminAuditLog> result = auditLogs.findAll(
+                PageRequest.of(page, Math.min(size, 100),
+                        Sort.by("createdAt").descending().and(Sort.by("id").descending()))
+        );
+        return pageView(result);
+    }
+
     // ---------- SUMMARY / REPORTS ----------
 
     @GetMapping("/summary")

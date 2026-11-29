@@ -2,7 +2,8 @@
 
 **Course:** Software Quality Engineering  
 **Project:** Government Office Appointment & Queue Management System  
-**Requirement baseline:** SRS FR-01–FR-34 and NFR-01–NFR-15
+**Requirement baseline:** SRS FR-01–FR-34 and NFR-01–NFR-15  
+**Canonical Deliverable 5 register:** 47 cases; see [full test plan and case details](deliverable-5-test-plan-and-test-cases.md) and [RTM](rtm.md)
 
 | Test Case ID | Requirement ID | Test scenario | Expected result | Priority | Status |
 |---|---|---|---|---|---|

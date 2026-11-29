@@ -3,6 +3,7 @@ package pk.edu.sibau.governmentappointment.controller;
 import org.springframework.http.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 import java.util.*;
@@ -37,6 +38,12 @@ public class ApiExceptionHandler {
     ResponseEntity<?> denied() {
         return ResponseEntity.status(403)
                 .body(Map.of("message", "You do not have permission to perform this action"));
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    ResponseEntity<?> authenticationFailed(AuthenticationException e) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of("message", "Invalid email or password"));
     }
 
     @ExceptionHandler(Exception.class)

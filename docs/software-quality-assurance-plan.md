@@ -397,14 +397,14 @@ Reports must distinguish actual results from planned targets, historical claims 
 
 ## 12. Current project status and follow-up actions
 
-This plan defines the required QA process. It does not imply that every activity has already been completed. The latest consolidated testing and metrics records describe 25 automated tests passing in their final runs and 16 manual tests passing after retest, while requirement execution evidence remains incomplete and release criteria were not yet met in those reports.
+This plan defines the required QA process and does not imply that every activity has been completed. The current GitHub Actions workflow on the main branch recorded a successful Maven verify run with 74 automated tests, zero failures, zero errors and zero skipped tests (run 46296434398; see [CI run](https://github.com/khadimhussainsoomro5055-hub/government-office-appointment-system/actions/runs/46296434398)). This automated suite is separate from the 47-case Deliverable 5 test-design register. The 47 planned cases remain Not Run until their own execution records and evidence are completed. Performance/load, UAT, accessibility, browser compatibility, portability, availability, scalability, backup/restore and real MySQL concurrency evidence remain separate activities and are not established by the CI result.
 
 The following actions therefore remain important:
 
 - [ ] Resolve or formally disposition all Critical and High defects, especially duplicate-booking/data-integrity risk.
 - [ ] Retest disputed defects against the current main-branch source and update the defect log.
 - [ ] Complete the outstanding requirement and test-case evidence in the RTM.
-- [ ] Capture a single full automated test run for the complete suite on the release candidate.
+- [x] Capture a full automated Maven verify run in GitHub Actions (74 tests, 0 failures/errors/skips; run 46296434398). Re-run on the final submission commit if source changes.
 - [ ] Execute and record the concurrency test for the final available slot.
 - [ ] Measure response time and run the planned load test, or document the tool/environment blocker.
 - [ ] Complete browser, portability, accessibility and backup/restore verification.

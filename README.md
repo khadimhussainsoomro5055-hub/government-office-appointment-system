@@ -55,6 +55,7 @@ The database stores users, services, appointment slots, appointments and appoint
 - [Boundary Value Analysis](docs/bva-analysis.md)
 - [Equivalence Partitioning](docs/ep-analysis.md)
 - [Defect Triage Log](docs/defect-triage-log.md)
+- [Test Evidence Runbook](docs/evidence-runbook.md)
 
 ## Project scope
 The initial release does not include live government/national identity integrations, official document issuance or verification, payments, external notifications, multiple offices, citizen rescheduling, automated waitlists or walk-in ticket generation.

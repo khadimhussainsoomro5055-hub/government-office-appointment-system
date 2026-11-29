@@ -2,6 +2,7 @@ package pk.edu.sibau.governmentappointment.repository;
 import pk.edu.sibau.governmentappointment.model.*;import org.springframework.data.jpa.repository.*;import org.springframework.data.repository.query.Param;import java.time.*;import java.util.*;
 public interface AppointmentRepository extends JpaRepository<Appointment,Long>{
 long countBySlotIdAndStatusNot(Long slotId,AppointmentStatus status);
+boolean existsBySlotIdAndCitizenIdAndStatusNot(Long slotId,Long citizenId,AppointmentStatus status);
 Optional<Appointment> findByIdAndCitizenId(Long id, Long citizenId);
 List<Appointment> findByCitizenIdOrderByAppointmentDateDescAppointmentTimeDesc(Long citizenId);
 List<Appointment> findByAppointmentDateOrderByAppointmentTimeAsc(LocalDate date);

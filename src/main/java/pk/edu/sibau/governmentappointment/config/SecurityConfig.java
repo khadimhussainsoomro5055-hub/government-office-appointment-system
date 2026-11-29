@@ -66,6 +66,7 @@ public class SecurityConfig {
                             "/index.html",
                             "/assets/**",
                             "/api/auth/csrf",
+                            "/api/config/office",
                             "/api/auth/register",
                             "/api/auth/login",
                             "/api/services",

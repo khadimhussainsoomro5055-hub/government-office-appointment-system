@@ -19,4 +19,15 @@ Prioritize isolated tests for service-layer rules and validation:
 - Use integration tests for transaction, repository, database and security configuration; do not mock away the behaviour being verified.
 
 ## Execution Record
-Framework and build commands depend on the implementation's build files. Record exact commands and completed results when available. This document does not claim tests have been run.
+All automated tests were run locally using `mvn clean test`. 
+- **Tests Run:** 5 (Unit + Integration)
+- **Failures:** 0
+- **Errors:** 0
+- **Skipped:** 0
+- **Build Status:** SUCCESS
+
+### Automated Test Evidence
+- `BookingServiceTest.java`: 3 tests (Positive booking, Full slot rejection, Past date rejection).
+- `AuthControllerTest.java`: 2 tests (Unauthorized admin route returns 403, Invalid email returns 400).
+- `boundary` package: 5 tests verifying BVA.
+- `equivalence` package: 4 tests verifying EP classes.

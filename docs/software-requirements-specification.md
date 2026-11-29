@@ -148,32 +148,16 @@ Live government or national identity database integration; official document iss
 12. Code structure, setup guide, database schema and peer-review evidence are present.
 
 ## 7. Test Traceability
-| Requirements | Coverage | Suggested test cases |
-|---|---|---|
-| FR-01, FR-27 | Registration and unique email | TC-REG-01 to TC-REG-04 |
-| FR-02, FR-03, FR-12, FR-17 | Authentication and sign-out | TC-AUTH-01 to TC-AUTH-05 |
-| FR-04, FR-05 | Services and slot availability | TC-CAT-01 to TC-CAT-04 |
-| FR-06, FR-09, FR-10, FR-11 | Booking, reference and capacity | TC-BOOK-01 to TC-BOOK-08 |
-| FR-07, FR-08, FR-28 | Citizen history, ownership and cancellation | TC-CIT-01 to TC-CIT-06 |
-| FR-13, FR-14 | Daily list and search | TC-STAFF-01 to TC-STAFF-04 |
-| FR-15, FR-16, FR-31 | Status workflow and timestamps | TC-STATUS-01 to TC-STATUS-06 |
-| FR-18, FR-19, FR-30 | Service administration | TC-ADMIN-01 to TC-ADMIN-05 |
-| FR-20, FR-32, FR-34 | Staff accounts and provisioning | TC-ADMIN-06 to TC-ADMIN-10 |
-| FR-21, FR-29 | Slot administration | TC-SLOT-01 to TC-SLOT-06 |
-| FR-22, FR-33 | Reports and filtering | TC-REPORT-01 to TC-REPORT-03 |
-| FR-23, FR-28 | Role and ownership access control | TC-SEC-01 to TC-SEC-08 |
-| FR-24, FR-25 | Validation and controlled errors | TC-VAL-01 to TC-VAL-08 |
-| FR-26 | Database persistence | TC-DB-01 to TC-DB-04 |
-| NFR-01, NFR-05 | Usability/accessibility | TC-UAT-01 to TC-UAT-05 |
-| NFR-03, NFR-06, NFR-13 | Performance/load/scalability | TC-PERF-01 to TC-PERF-05 |
-| NFR-04, NFR-07, NFR-15 | Security | TC-SEC-09 to TC-SEC-16 |
-| NFR-08, NFR-12 | Backup, restore and availability | TC-OPS-01 to TC-OPS-04 |
-| NFR-09, NFR-10, NFR-11 | Maintainability, portability and browsers | TC-QUAL-01 to TC-QUAL-06 |
 
-### Minimum test design rules
-- Test valid, invalid, missing, boundary and unexpected values where applicable.
-- For booking, test full slots, inactive services, past dates, simultaneous requests, duplicate submissions and database failures.
-- For authorization, test unauthenticated access, incorrect roles and attempts to access another citizen's records.
-- For status updates, test all valid and invalid transitions.
-- Verify persistence after refresh/re-login and rollback after failed transactions.
-- Record environment, build/commit ID, tester, date, expected/actual result, status and related defect ID.
+The detailed test case catalogue is maintained in `docs/test-cases.md`; the full requirement-by-requirement matrix is maintained in `docs/rtm.md`. These documents use the current identifiers FR-01–FR-34 and NFR-01–NFR-15. A mapped test is planned coverage only and does not indicate implementation completion or a passing execution result.
+
+| Requirement group | Test case IDs |
+|---|---|
+| FR-01, FR-02, FR-03, FR-12, FR-17, FR-27, FR-32, FR-34 | TC-AUTH-01 to TC-AUTH-05 |
+| FR-04, FR-05, FR-06, FR-09, FR-10, FR-11, FR-24 | TC-BOOK-01 to TC-BOOK-06 |
+| FR-07, FR-08, FR-28, FR-33 | TC-BOOK-07, TC-BOOK-08, TC-SEC-02 |
+| FR-13, FR-14, FR-15, FR-16, FR-31 | TC-STAFF-01 to TC-STAFF-05, TC-AUDIT-01 |
+| FR-18, FR-19, FR-20, FR-21, FR-22, FR-29, FR-30, FR-33 | TC-ADMIN-01 to TC-ADMIN-09 |
+| FR-23, FR-25, FR-26, FR-28 | TC-STAFF-06, TC-ADMIN-08, TC-SEC-01, TC-SEC-02, TC-SEC-06, TC-DB-01, TC-DB-02 |
+| NFR-01 to NFR-15 | TC-NFR-01 to TC-NFR-10, TC-SEC-03 to TC-SEC-05, TC-AUDIT-01 |
+

@@ -1,4 +1,4 @@
-# Equivalence Partitioning Analysis
+# Equivalence Partitioning (EP) & Evidence
 
 ## 1. Purpose
 

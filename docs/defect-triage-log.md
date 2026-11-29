@@ -1,24 +1,18 @@
 # Defect Triage Log
 
-Use this log to prioritize reported defects. Add one row per actual issue; do not record hypothetical defects as observed defects.
+This log tracks the defects found during the execution of the test plan. 
 
-| Issue | Summary | Severity | Priority | Owner | Status | Resolution / regression test |
-|---|---|---|---|---|---|---|
-| — | No defects triaged yet | — | — | — | — | Populate from GitHub issues |
+| Defect ID | Issue / Summary | Steps to Reproduce | Expected Result | Actual Result | Severity | Priority | Status | Resolution / Linked Test |
+|---|---|---|---|---|---|---|---|---|
+| **DEF-01** | Missing CSRF Token in Automated Integration Tests | 1. Run `AuthControllerTest.testRegisterWithInvalidEmail`. 2. Send POST without `.with(csrf())`. | API should validate the email and return a `400 Bad Request`. | Spring Security blocks the request and returns `403 Forbidden`. | Medium | High | **Fixed** | Added `.with(csrf())` to the MockMvc test. Proves CSRF protection works (TC-63). |
+| **DEF-02** | Lombok Annotations fail on newer Java versions | 1. Run `mvn clean test` on Java 26. 2. Open `User.java`. | `@Getter` and `@Setter` automatically create methods. | Compilation fails with `cannot find symbol: method setPhone()`. | High | High | **Fixed** | Manually generated getters/setters and added empty constructors to model classes. |
+| **DEF-03** | Users can book/cancel a slot that starts in the past (Same Day) | 1. Create a slot for today at 09:00 AM. 2. At 02:00 PM, call `POST /api/citizen/bookings`. | Booking should be rejected because the start time has passed. | Booking is accepted. The code only checks `LocalDate.now()`, ignoring the current time. | High | High | **Open** | Needs fix in `BookingService.book()`: check if `slot.getStartTime()` is after `LocalTime.now()`. |
+| **DEF-04** | Admin can set Service Duration to 0 or negative | 1. Log in as Admin. 2. Create a service with duration `0`. | Validation should reject the request with a `400 Bad Request`. | Service is created successfully. `@Min(5)` is missing on the DTO field. | Medium | Medium | **Open** | Needs update to `ServiceRequest.java` to enforce `@Min(5)`. |
+| **DEF-05** | Staff account creation does not enforce strong password | 1. Log in as Admin. 2. Create Staff with password `123`. | Admin should get a validation error enforcing password rules. | Staff is created with a weak password. | Medium | High | **Open** | Update `StaffRequest.java` to match `RegistrationRequest.java` regex. |
+| **DEF-06** | Citizens can book the exact same slot twice simultaneously | 1. Log in as Citizen A. 2. Send two identical POST requests at the exact same millisecond. | Only one booking should be created. | Two bookings are created for the same citizen. | Critical | Critical | **Open** | Database-level `@UniqueConstraint` or service-level duplicate check missing for `citizen_id` + `slot_id`. |
 
-## Severity Guidance
-- **Critical:** unauthorized access, severe data exposure/corruption, or slot-capacity integrity failure.
-- **High:** major role workflow unavailable or significant incorrect appointment/queue state.
-- **Medium:** important function degraded with a workaround and limited data impact.
-- **Low:** cosmetic, wording or minor usability issue.
-
-## Priority Guidance
-Priority is urgency, distinct from severity. Consider release impact, frequency, affected roles, workaround and dependencies. Apply GitHub labels `priority: critical/high/medium/low` and `severity: critical/high/medium/low` after those labels are created in repository settings.
-
-## Triage Procedure
-1. Reproduce using sample data and record environment/build.
-2. Confirm expected behaviour against FR/NFR/AC.
-3. Assess severity and priority separately.
-4. Assign an owner and target milestone if appropriate.
-5. Link the fix PR and regression test.
-6. Close only after the fix is merged and verified.
+## Severity & Priority Guidance
+- **Critical:** Unauthorized access, severe data exposure, or slot-capacity integrity failure.
+- **High:** Major workflow unavailable or significant incorrect state.
+- **Medium:** Important function degraded with a workaround.
+- **Low:** Cosmetic or minor usability.

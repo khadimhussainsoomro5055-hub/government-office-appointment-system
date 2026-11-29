@@ -6,6 +6,7 @@ import pk.edu.sibau.governmentappointment.model.*;
 import pk.edu.sibau.governmentappointment.repository.*;
 import jakarta.validation.Valid;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.time.Clock;
@@ -26,6 +27,7 @@ public class AdminController {
     private final PasswordEncoder encoder;
     private final Clock clock;
     private final OfficeHours officeHours;
+    private final AdminAuditLogRepository auditLogs;
 
     public AdminController(GovernmentServiceRepository services,
                            SlotRepository slots,
@@ -33,7 +35,8 @@ public class AdminController {
                            AppointmentRepository appointments,
                            PasswordEncoder encoder,
                            Clock clock,
-                           OfficeHours officeHours) {
+                           OfficeHours officeHours,
+                           AdminAuditLogRepository auditLogs) {
         this.services = services;
         this.slots = slots;
         this.users = users;
@@ -41,6 +44,7 @@ public class AdminController {
         this.encoder = encoder;
         this.clock = clock;
         this.officeHours = officeHours;
+        this.auditLogs = auditLogs;
     }
 
     // ---------- DASHBOARD ----------
@@ -66,28 +70,33 @@ public class AdminController {
     }
 
     @PostMapping("/services")
-    public GovernmentService createService(@Valid @RequestBody ServiceRequest r) {
+    public GovernmentService createService(@Valid @RequestBody ServiceRequest r, Authentication auth) {
         GovernmentService s = new GovernmentService();
         s.setName(r.name().trim());
         s.setDescription(r.description().trim());
         s.setDurationMinutes(r.durationMinutes());
-        return services.save(s);
+        GovernmentService saved = services.save(s);
+        audit(auth, "CREATE", "SERVICE", saved.getId(), "Created service");
+        return saved;
     }
 
     @PutMapping("/services/{id}")
-    public GovernmentService updateService(@PathVariable Long id, @Valid @RequestBody ServiceRequest r) {
+    public GovernmentService updateService(@PathVariable Long id, @Valid @RequestBody ServiceRequest r, Authentication auth) {
         GovernmentService s = services.findById(id).orElseThrow();
         s.setName(r.name().trim());
         s.setDescription(r.description().trim());
         s.setDurationMinutes(r.durationMinutes());
-        return services.save(s);
+        GovernmentService saved = services.save(s);
+        audit(auth, "UPDATE", "SERVICE", saved.getId(), "Updated service details");
+        return saved;
     }
 
     @PatchMapping("/services/{id}/deactivate")
-    public Map<String, String> deactivateService(@PathVariable Long id) {
+    public Map<String, String> deactivateService(@PathVariable Long id, Authentication auth) {
         GovernmentService s = services.findById(id).orElseThrow();
         s.setActive(false);
         services.save(s);
+        audit(auth, "DEACTIVATE", "SERVICE", id, "Deactivated service");
         return Map.of("message", "Service deactivated");
     }
 
@@ -109,7 +118,7 @@ public class AdminController {
     }
 
     @PostMapping("/slots")
-    public AppointmentSlot createSlot(@Valid @RequestBody SlotRequest r) {
+    public AppointmentSlot createSlot(@Valid @RequestBody SlotRequest r, Authentication auth) {
         if (!r.appointmentDate().isAfter(LocalDate.now(clock))
                 || !officeHours.contains(r.startTime(), r.endTime())) {
             throw new IllegalArgumentException("Select a future date and a time within office operating hours");
@@ -120,26 +129,24 @@ public class AdminController {
         s.setStartTime(r.startTime());
         s.setEndTime(r.endTime());
         s.setCapacity(r.capacity());
-        return slots.save(s);
+        AppointmentSlot saved = slots.save(s);
+        audit(auth, "CREATE", "SLOT", saved.getId(), "Created appointment slot");
+        return saved;
     }
 
     @PutMapping("/slots/{id}")
-    public AppointmentSlot updateSlot(@PathVariable Long id, @Valid @RequestBody SlotRequest r) {
+    public AppointmentSlot updateSlot(@PathVariable Long id, @Valid @RequestBody SlotRequest r, Authentication auth) {
         AppointmentSlot s = slots.findById(id).orElseThrow();
-
         long historyCount = appointments.countBySlotId(id);
-
         if (historyCount > 0) {
-            boolean detailsChanged =
+            boolean scheduleChanged =
                     !s.getService().getId().equals(r.serviceId())
-                            || !s.getAppointmentDate().equals(r.appointmentDate())
-                            || !s.getStartTime().equals(r.startTime())
-                            || !s.getEndTime().equals(r.endTime());
-
-            if (detailsChanged) {
+                    || !s.getAppointmentDate().equals(r.appointmentDate())
+                    || !s.getStartTime().equals(r.startTime())
+                    || !s.getEndTime().equals(r.endTime());
+            if (scheduleChanged) {
                 throw new IllegalArgumentException(
-                        "Service, date, and time cannot be changed because this slot has appointment history"
-                );
+                        "A slot with appointment history cannot change its service, date or time");
             }
         }
 
@@ -156,15 +163,18 @@ public class AdminController {
         s.setStartTime(r.startTime());
         s.setEndTime(r.endTime());
         s.setCapacity(r.capacity());
-        return slots.save(s);
+        AppointmentSlot saved = slots.save(s);
+        audit(auth, "UPDATE", "SLOT", saved.getId(), "Updated appointment slot");
+        return saved;
     }
 
     @DeleteMapping("/slots/{id}")
-    public Map<String, String> deleteSlot(@PathVariable Long id) {
+    public Map<String, String> deleteSlot(@PathVariable Long id, Authentication auth) {
         if (appointments.countBySlotId(id) > 0) {
             throw new IllegalArgumentException("A slot with appointment history cannot be deleted");
         }
         slots.deleteById(id);
+        audit(auth, "DELETE", "SLOT", id, "Deleted appointment slot");
         return Map.of("message", "Slot deleted");
     }
 
@@ -176,11 +186,7 @@ public class AdminController {
         if (page < 0 || size < 1) {
             throw new IllegalArgumentException("Page must be zero or greater and size must be positive");
         }
-        Page<User> result = users.findByRole(
-                Role.STAFF,
-                PageRequest.of(page, Math.min(size, 100),
-                        Sort.by("fullName").ascending().and(Sort.by("id").ascending()))
-        );
+        Page<User> result = users.findByRole(Role.STAFF,PageRequest.of(page, Math.min(size, 100),Sort.by("fullName").ascending().and(Sort.by("id").ascending())));
         return Map.of(
                 "content", result.getContent().stream()
                         .map(u -> Map.<String, Object>of(
@@ -198,7 +204,7 @@ public class AdminController {
     }
 
     @PostMapping("/staff")
-    public Map<String, Object> createStaff(@Valid @RequestBody StaffRequest r) {
+    public Map<String, Object> createStaff(@Valid @RequestBody StaffRequest r, Authentication auth) {
         String email = r.email().trim().toLowerCase();
         if (users.existsByEmailIgnoreCase(email)) {
             throw new IllegalArgumentException("This email is already registered");
@@ -210,6 +216,7 @@ public class AdminController {
         u.setPassword(encoder.encode(r.password()));
         u.setRole(Role.STAFF);
         u = users.save(u);
+        audit(auth, "CREATE", "STAFF", u.getId(), "Created staff account");
         return Map.of(
                 "id", u.getId(),
                 "fullName", u.getFullName(),
@@ -220,18 +227,19 @@ public class AdminController {
 
     @PatchMapping("/staff/{id}/active")
     public Map<String, String> staffActive(@PathVariable Long id,
-                                           @RequestBody Map<String, Boolean> body) {
+                                           @RequestBody Map<String, Boolean> body, Authentication auth) {
         User u = users.findById(id).orElseThrow();
         if (u.getRole() != Role.STAFF) {
             throw new IllegalArgumentException("Staff account not found");
         }
         u.setActive(Boolean.TRUE.equals(body.get("active")));
         users.save(u);
+        audit(auth, u.isActive() ? "ACTIVATE" : "DEACTIVATE", "STAFF", id, "Changed staff active state");
         return Map.of("message", "Staff account updated");
     }
 
     @PutMapping("/staff/{id}")
-    public Map<String, Object> updateStaff(@PathVariable Long id, @Valid @RequestBody StaffRequest r) {
+    public Map<String, Object> updateStaff(@PathVariable Long id, @Valid @RequestBody StaffRequest r, Authentication auth) {
         User u = users.findById(id).orElseThrow();
         if (u.getRole() != Role.STAFF) {
             throw new IllegalArgumentException("Staff account not found");
@@ -247,12 +255,28 @@ public class AdminController {
         u.setPhone(r.phone().trim());
         u.setPassword(encoder.encode(r.password()));
         u = users.save(u);
+        audit(auth, "UPDATE", "STAFF", u.getId(), "Updated staff account details");
         return Map.of(
                 "id", u.getId(),
                 "fullName", u.getFullName(),
                 "email", u.getEmail(),
                 "active", u.isActive()
         );
+    }
+
+    // ---------- ADMIN AUDIT LOG ----------
+
+    @GetMapping("/audit-logs")
+    public Map<String, Object> auditLogs(@RequestParam(defaultValue = "0") int page,
+                                         @RequestParam(defaultValue = "20") int size) {
+        if (page < 0 || size < 1) {
+            throw new IllegalArgumentException("Page must be zero or greater and size must be positive");
+        }
+        Page<AdminAuditLog> result = auditLogs.findAll(
+                PageRequest.of(page, Math.min(size, 100),
+                        Sort.by("createdAt").descending().and(Sort.by("id").descending()))
+        );
+        return pageView(result);
     }
 
     // ---------- SUMMARY / REPORTS ----------
@@ -293,6 +317,10 @@ public class AdminController {
     }
 
     // ---------- HELPERS ----------
+
+    private void audit(Authentication auth, String action, String entityType, Long entityId, String details) {
+        auditLogs.save(new AdminAuditLog(action, entityType, entityId, auth.getName(), details));
+    }
 
     private Map<String, Object> pageView(Page<?> page) {
         return Map.of(

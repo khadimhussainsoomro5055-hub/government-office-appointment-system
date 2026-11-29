@@ -38,12 +38,27 @@ The browser interface is served from Spring Boot's static resources.
 - `GET /api/services`, `GET /api/services/{id}/slots`
 - `GET /api/citizen/bookings`, `POST /api/citizen/bookings`, `POST /api/citizen/bookings/{id}/cancel`
 - `GET /api/staff/appointments`, `GET /api/staff/search`, `POST /api/staff/appointments/{id}/status`
-- `GET /api/admin/overview`, `/api/admin/services`, `/api/admin/slots`, `/api/admin/staff`, `GET /api/admin/summary`
+- `GET /api/admin/overview`, `/api/admin/services`, `/api/admin/slots`, `/api/admin/staff`, `GET /api/admin/summary`, `GET /api/admin/audit-logs`
 
 All state-changing browser requests use the CSRF token provided by `GET /api/auth/csrf`. Protected routes enforce roles on the server.
 
 ## Data
-The database stores users, services, appointment slots, appointments and appointment status history. Passwords are stored using BCrypt. Appointment booking locks the selected slot during the capacity check and write transaction. Appointment references use the `APT-YYYY` prefix with a random suffix.
+The database stores users, services, appointment slots, appointments, appointment status history and administrator audit logs. Passwords are stored using BCrypt. Appointment booking locks the selected slot during the capacity check and write transaction. Appointment references use the `APT-YYYY` prefix with a random suffix.
+
+## Software Quality Engineering documents
+
+- [Deliverable 1 — Project Proposal](docs/project-proposal.md)
+- [Deliverable 2 — Software Requirements Specification](docs/software-requirements-specification.md)
+- [Deliverable 3 — Software Design Specification](docs/software-design-specification.md)
+- [Deliverable 4 — Software Quality Assurance Plan](docs/software-quality-assurance-plan.md)
+- [Deliverable 5 — Test Plan and Test Cases](docs/deliverable-5-test-plan-and-test-cases.md)
+- [Test Plan](docs/test-plan.md)
+- [Test Cases](docs/test-cases.md)
+- [Requirements Traceability Matrix](docs/rtm.md)
+- [Boundary Value Analysis](docs/bva-analysis.md)
+- [Equivalence Partitioning](docs/ep-analysis.md)
+- [Defect Triage Log](docs/defect-triage-log.md)
+- [Test Evidence Runbook](docs/evidence-runbook.md)
 
 ## Project scope
 The initial release does not include live government/national identity integrations, official document issuance or verification, payments, external notifications, multiple offices, citizen rescheduling, automated waitlists or walk-in ticket generation.

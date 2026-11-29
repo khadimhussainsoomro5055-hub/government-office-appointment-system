@@ -24,6 +24,7 @@ class AdminControllerSlotHistoryTest {
     @Mock private UserRepository users;
     @Mock private AppointmentRepository appointments;
     @Mock private PasswordEncoder encoder;
+    @Mock private AdminAuditLogRepository auditLogs;
 
     private AdminController controller;
     private AppointmentSlot slot;
@@ -37,7 +38,7 @@ class AdminControllerSlotHistoryTest {
     void setUp() {
         controller = new AdminController(
                 services, slots, users, appointments, encoder,
-                clock, new OfficeHours("09:00", "17:00"));
+                clock, new OfficeHours("09:00", "17:00"), auditLogs);
 
         service = new GovernmentService();
         service.setId(1L);

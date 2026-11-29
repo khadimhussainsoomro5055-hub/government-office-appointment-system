@@ -399,9 +399,11 @@ function renderPager(id, data, onPage) {
     });
 }
 
+let officeTimeZone = "Asia/Karachi";
+
 function officeDate() {
     return new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Karachi",
+        timeZone: officeTimeZone,
         year: "numeric",
         month: "2-digit",
         day: "2-digit"
@@ -1556,6 +1558,16 @@ $("#exportSummary").addEventListener("click", () => {
 
 (async function initializeApplication() {
     try {
+        const officeConfigResponse = await fetch("/api/config/office", {
+            credentials: "same-origin"
+        });
+        if (officeConfigResponse.ok) {
+            const officeConfig = await officeConfigResponse.json();
+            if (officeConfig.timeZone) {
+                officeTimeZone = officeConfig.timeZone;
+            }
+        }
+
         await csrf();
         await loadCurrentUser();
 

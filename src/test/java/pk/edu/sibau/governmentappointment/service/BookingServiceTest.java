@@ -79,6 +79,26 @@ public class BookingServiceTest {
         assertEquals("Slot is full/unavailable", exception.getMessage());
     }
 
+    // --- DUPLICATE BOOKING REGRESSION (DEF-06) ---
+    @Test
+    void testBookSameSlotTwiceForSameCitizen_ShouldRejectDuplicate() {
+        when(slots.findLockedById(10L)).thenReturn(Optional.of(slot));
+        when(appointments.existsBySlotIdAndCitizenIdAndStatusNot(
+                10L, 1L, AppointmentStatus.CANCELLED)).thenReturn(true);
+        when(appointments.countBySlotIdAndStatusNot(10L, AppointmentStatus.CANCELLED))
+                .thenReturn(1L);
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> bookingService.book(10L, citizen));
+
+        assertEquals(
+                "You already have an active appointment for this slot",
+                exception.getMessage());
+        verify(appointments, never()).save(any(Appointment.class));
+        verify(history, never()).save(any());
+    }
+
     // --- POSITIVE TESTING ---
     @Test
     void testBookValidSlot_ShouldGenerateReference() {

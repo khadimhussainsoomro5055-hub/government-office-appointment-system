@@ -45,5 +45,15 @@ All state-changing browser requests use the CSRF token provided by `GET /api/aut
 ## Data
 The database stores users, services, appointment slots, appointments and appointment status history. Passwords are stored using BCrypt. Appointment booking locks the selected slot during the capacity check and write transaction. Appointment references use the `APT-YYYY` prefix with a random suffix.
 
+## Software Quality Engineering documents
+
+- [Deliverable 4 — Software Quality Assurance Plan](docs/software-quality-assurance-plan.md)
+- [Test Plan](docs/test-plan.md)
+- [Test Cases](docs/test-cases.md)
+- [Requirements Traceability Matrix](docs/rtm.md)
+- [Boundary Value Analysis](docs/bva-analysis.md)
+- [Equivalence Partitioning](docs/ep-analysis.md)
+- [Defect Triage Log](docs/defect-triage-log.md)
+
 ## Project scope
 The initial release does not include live government/national identity integrations, official document issuance or verification, payments, external notifications, multiple offices, citizen rescheduling, automated waitlists or walk-in ticket generation.

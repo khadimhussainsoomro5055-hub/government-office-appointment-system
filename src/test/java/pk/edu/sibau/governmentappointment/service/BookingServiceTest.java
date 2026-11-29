@@ -159,4 +159,30 @@ class BookingServiceTest {
         verify(appointments, never()).save(any(Appointment.class));
     }
 
+
+    @Test
+    void cancelledBookingReleasesCapacityForAnotherCitizen() {
+        Appointment previous = new Appointment();
+        previous.setId(21L);
+        previous.setCitizen(citizen);
+        previous.setSlot(slot);
+        previous.setAppointmentDate(slot.getAppointmentDate());
+        previous.setStatus(AppointmentStatus.BOOKED);
+        when(appointments.findByIdAndCitizenId(21L, 42L)).thenReturn(Optional.of(previous));
+        bookingService.cancel(21L, citizen);
+        assertEquals(AppointmentStatus.CANCELLED, previous.getStatus());
+
+        User nextCitizen = new User();
+        nextCitizen.setId(43L);
+        when(appointments.existsBySlotIdAndCitizenIdAndStatusNot(7L, 43L, AppointmentStatus.CANCELLED))
+                .thenReturn(false);
+        when(appointments.countBySlotIdAndStatusNot(7L, AppointmentStatus.CANCELLED)).thenReturn(1L);
+        when(appointments.save(any(Appointment.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Appointment replacement = bookingService.book(7L, nextCitizen);
+
+        assertEquals(AppointmentStatus.BOOKED, replacement.getStatus());
+        assertEquals(nextCitizen, replacement.getCitizen());
+    }
+
 }

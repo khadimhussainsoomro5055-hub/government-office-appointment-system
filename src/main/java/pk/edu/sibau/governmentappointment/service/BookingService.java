@@ -118,6 +118,7 @@ public class BookingService {
         h.setOldStatus(old);
         h.setNewStatus(next);
         h.setActor(actor);
+        h.setChangedAt(LocalDateTime.now(clock));
         history.save(h);
     }
 
